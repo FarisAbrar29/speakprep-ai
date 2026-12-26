@@ -1,0 +1,162 @@
+{
+  "id": "city-tour",
+  "skill": "listening",
+  "title": "Part 2 — Newtown heritage walk",
+  "level": "medium",
+  "part": 2,
+  "topic": "travel & transport",
+  "minutes": 10,
+  "bandTarget": 6,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["heritage", "renovation", "sustainable"],
+  "script": [
+    { "speaker": "GUIDE", "text": "Welcome to the Newtown heritage walk. Please stay with me, as the streets are narrow and the traffic is fairly constant.", "marker": "0:00" },
+    { "speaker": "GUIDE", "text": "The walk covers about two kilometres and takes roughly ninety minutes, including a short stop for coffee.", "marker": "0:10" },
+    { "speaker": "GUIDE", "text": "We begin outside the old market. It was built in eighteen sixty and closed as a market in nineteen fifty two.", "marker": "0:22" },
+    { "speaker": "GUIDE", "text": "Rather than demolishing it, the council converted it into a library in the nineteen eighties. The iron roof was repaired last year.", "marker": "0:34" },
+    { "speaker": "GUIDE", "text": "Next we pass the canal. Barges used to bring coal here, but today the waterway is used only for kayaking and small tour boats.", "marker": "0:48" },
+    { "speaker": "GUIDE", "text": "One thing to watch out for: the bridge at the end of the canal is closed for repairs until the end of next month. We'll take the riverside path instead, which is slightly longer but completely flat.", "marker": "1:02" },
+    { "speaker": "GUIDE", "text": "At the corner you'll see a tall brick building. That was a textile mill, and most of the workers were women from the surrounding villages.", "marker": "1:20" },
+    { "speaker": "GUIDE", "text": "The owners have recently turned the upper floors into flats, but the ground floor still houses a small machinery museum.", "marker": "1:34" },
+    { "speaker": "GUIDE", "text": "We'll stop at the courtyard café in about twenty minutes. Drinks are included in the tour price, but cakes are extra.", "marker": "1:48" },
+    { "speaker": "GUIDE", "text": "Please be back at the meeting point by three fifteen, as the bus departs at three thirty and there is no second service.", "marker": "2:02" },
+    { "speaker": "GUIDE", "text": "Finally, a note on photography. You may take pictures anywhere except inside the mill museum, where flashes damage the old fabrics.", "marker": "2:16" }
+  ],
+  "questions": [
+    {
+      "id": "ct-q1",
+      "number": 1,
+      "type": "multiple-choice-single",
+      "prompt": "How long does the walk take in total?",
+      "options": [
+        { "id": "A", "text": "About an hour" },
+        { "id": "B", "text": "About ninety minutes" },
+        { "id": "C", "text": "About two kilometres" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Two kilometres is the distance; the duration is roughly ninety minutes.",
+      "evidence": "\"takes roughly ninety minutes\"."
+    },
+    {
+      "id": "ct-q2",
+      "number": 2,
+      "type": "sentence-completion",
+      "prompt": "The old market was built in ______.",
+      "answer": "1860",
+      "acceptedAnswers": ["1860", "eighteen sixty"],
+      "wordLimit": 2,
+      "explanation": "The market dates from eighteen sixty.",
+      "evidence": "\"It was built in eighteen sixty\"."
+    },
+    {
+      "id": "ct-q3",
+      "number": 3,
+      "type": "multiple-choice-single",
+      "prompt": "What is the old market building used for now?",
+      "options": [
+        { "id": "A", "text": "A library" },
+        { "id": "B", "text": "A market hall" },
+        { "id": "C", "text": "A museum of machinery" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The council converted it into a library in the nineteen eighties.",
+      "evidence": "\"the council converted it into a library\"."
+    },
+    {
+      "id": "ct-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "What is the canal used for today?",
+      "options": [
+        { "id": "A", "text": "Carrying coal" },
+        { "id": "B", "text": "Kayaking and small tour boats" },
+        { "id": "C", "text": "Commercial freight" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Coal barges are history; the waterway now serves kayakers and tour boats.",
+      "evidence": "\"the waterway is used only for kayaking and small tour boats\"."
+    },
+    {
+      "id": "ct-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "Why will the group take the riverside path?",
+      "options": [
+        { "id": "A", "text": "It is shorter than the other route." },
+        { "id": "B", "text": "The bridge is closed for repairs." },
+        { "id": "C", "text": "The riverside café is quieter." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The bridge is closed, so the longer but flat riverside path replaces it.",
+      "evidence": "\"the bridge at the end of the canal is closed for repairs\"."
+    },
+    {
+      "id": "ct-q6",
+      "number": 6,
+      "type": "sentence-completion",
+      "prompt": "Most workers at the textile mill were women from nearby ______.",
+      "answer": "villages",
+      "acceptedAnswers": ["villages"],
+      "wordLimit": 1,
+      "explanation": "The guide says they came from the surrounding villages.",
+      "evidence": "\"women from the surrounding villages\"."
+    },
+    {
+      "id": "ct-q7",
+      "number": 7,
+      "type": "multiple-choice-single",
+      "prompt": "What does the tour price include?",
+      "options": [
+        { "id": "A", "text": "Drinks at the café" },
+        { "id": "B", "text": "Drinks and cakes" },
+        { "id": "C", "text": "Entry to the mill museum only" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Drinks are included but cakes cost extra.",
+      "evidence": "\"Drinks are included in the tour price, but cakes are extra.\""
+    },
+    {
+      "id": "ct-q8",
+      "number": 8,
+      "type": "note-completion",
+      "prompt": "Be back at the meeting point by ______.",
+      "answer": "3.15",
+      "acceptedAnswers": ["3.15", "3:15", "three fifteen"],
+      "wordLimit": 2,
+      "explanation": "The bus leaves at three thirty, so the group must return by three fifteen.",
+      "evidence": "\"Please be back at the meeting point by three fifteen\"."
+    },
+    {
+      "id": "ct-q9",
+      "number": 9,
+      "type": "multiple-choice-single",
+      "prompt": "Where is photography not allowed?",
+      "options": [
+        { "id": "A", "text": "In the courtyard café" },
+        { "id": "B", "text": "Inside the mill museum" },
+        { "id": "C", "text": "Along the canal" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Flashes damage the fabrics displayed in the mill museum.",
+      "evidence": "\"except inside the mill museum, where flashes damage the old fabrics\"."
+    },
+    {
+      "id": "ct-q10",
+      "number": 10,
+      "type": "sentence-completion",
+      "prompt": "The ground floor of the mill is now a small ______ museum.",
+      "answer": "machinery",
+      "acceptedAnswers": ["machinery"],
+      "wordLimit": 1,
+      "explanation": "The ground floor still houses a small machinery museum.",
+      "evidence": "\"the ground floor still houses a small machinery museum\"."
+    }
+  ]
+}

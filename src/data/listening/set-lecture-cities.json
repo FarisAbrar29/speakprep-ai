@@ -1,0 +1,161 @@
+{
+  "id": "lecture-cities",
+  "skill": "listening",
+  "title": "Part 4 — Lecture: How cities cool themselves",
+  "level": "hard",
+  "part": 4,
+  "topic": "urban planning",
+  "minutes": 10,
+  "bandTarget": 7,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["infrastructure", "vegetation", "emission", "resilience"],
+  "script": [
+    { "speaker": "LECTURER", "text": "In today's lecture I want to look at the urban heat island effect, and at what cities can do about it. As you know, urban areas are typically warmer than the surrounding countryside, sometimes by as much as seven degrees at night.", "marker": "0:00" },
+    { "speaker": "LECTURER", "text": "The causes are fairly well understood. Dark surfaces such as asphalt and roofing absorb solar radiation during the day and release it slowly at night. Vehicles, air conditioners and industry add waste heat. And because tall buildings reduce airflow, warm air becomes trapped in narrow streets.", "marker": "0:25" },
+    { "speaker": "LECTURER", "text": "The health consequences deserve emphasis. Heatwaves are already the deadliest natural hazard in many countries, and the risk is concentrated among elderly residents, outdoor workers and people living in poorly insulated housing. Hospitals report a sharp rise in admissions during prolonged hot spells.", "marker": "0:55" },
+    { "speaker": "LECTURER", "text": "So what works? The evidence strongly supports increasing vegetation. A mature tree can cool the air around it by two to three degrees through shade and evaporation. Street trees are especially effective when they are planted in connected lines rather than isolated groups, because the cooling effect then extends into the surrounding blocks.", "marker": "1:25" },
+    { "speaker": "LECTURER", "text": "Reflective materials are a second option. Painting roofs white or installing reflective coatings can lower indoor temperatures substantially and reduce the need for air conditioning. The catch is that reflective surfaces can bounce heat onto pedestrians at street level, so they are most suitable for roofs and wide open areas.", "marker": "1:58" },
+    { "speaker": "LECTURER", "text": "A third approach is redesigning water infrastructure. Historically, cities buried their streams and channelled rainfall into pipes. Restoring open water — from small ponds to daylighted rivers — provides evaporative cooling and also helps manage floods. Singapore's ABC programme is a well-documented example, combining water treatment with public space.", "marker": "2:30" },
+    { "speaker": "LECTURER", "text": "It is important to be realistic about scale. Individual actions such as painting one roof make little measurable difference. The benefits appear when interventions are coordinated across an entire neighbourhood, which requires planning rules, long-term budgets and cooperation between agencies that do not always share the same priorities.", "marker": "3:02" },
+    { "speaker": "LECTURER", "text": "For your assignment, I'd like you to choose one district in a city you know well and evaluate which combination of measures would be most cost-effective, remembering that the cheapest option is usually to protect the trees you already have.", "marker": "3:32" }
+  ],
+  "questions": [
+    {
+      "id": "lc-q1",
+      "number": 1,
+      "type": "note-completion",
+      "prompt": "Urban areas can be up to ______ degrees warmer than the countryside at night.",
+      "answer": "seven",
+      "acceptedAnswers": ["seven", "7"],
+      "wordLimit": 1,
+      "explanation": "The lecturer says cities can be warmer by as much as seven degrees at night.",
+      "evidence": "\"sometimes by as much as seven degrees at night\"."
+    },
+    {
+      "id": "lc-q2",
+      "number": 2,
+      "type": "multiple-choice-single",
+      "prompt": "According to the lecture, why does warm air become trapped in narrow streets?",
+      "options": [
+        { "id": "A", "text": "Trees block the wind." },
+        { "id": "B", "text": "Tall buildings reduce airflow." },
+        { "id": "C", "text": "Roads are too wide." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Tall buildings reduce airflow, trapping warm air in narrow streets.",
+      "evidence": "\"because tall buildings reduce airflow, warm air becomes trapped in narrow streets\"."
+    },
+    {
+      "id": "lc-q3",
+      "number": 3,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which groups are most at risk from heatwaves? Choose TWO answers.",
+      "options": [
+        { "id": "A", "text": "Elderly residents" },
+        { "id": "B", "text": "Outdoor workers" },
+        { "id": "C", "text": "University students" },
+        { "id": "D", "text": "Airline pilots" },
+        { "id": "E", "text": "Farmers in cool regions" }
+      ],
+      "answer": ["A", "B"],
+      "acceptedAnswers": ["A", "B"],
+      "explanation": "The lecturer names elderly residents, outdoor workers and people in poorly insulated housing.",
+      "evidence": "\"the risk is concentrated among elderly residents, outdoor workers and people living in poorly insulated housing\"."
+    },
+    {
+      "id": "lc-q4",
+      "number": 4,
+      "type": "sentence-completion",
+      "prompt": "A mature tree can cool the air around it by two to three degrees through shade and ______.",
+      "answer": "evaporation",
+      "acceptedAnswers": ["evaporation"],
+      "wordLimit": 1,
+      "explanation": "Cooling comes from shade and evaporation.",
+      "evidence": "\"through shade and evaporation\"."
+    },
+    {
+      "id": "lc-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "Why are street trees more effective when planted in connected lines?",
+      "options": [
+        { "id": "A", "text": "They are cheaper to maintain." },
+        { "id": "B", "text": "The cooling effect extends into surrounding blocks." },
+        { "id": "C", "text": "They grow more quickly." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Connected lines extend the cooling effect into surrounding blocks.",
+      "evidence": "\"the cooling effect then extends into the surrounding blocks\"."
+    },
+    {
+      "id": "lc-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "What is the drawback of highly reflective surfaces?",
+      "options": [
+        { "id": "A", "text": "They cost more than replacing roofs." },
+        { "id": "B", "text": "They can bounce heat onto pedestrians." },
+        { "id": "C", "text": "They increase air conditioning use." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Reflective surfaces can bounce heat onto pedestrians at street level.",
+      "evidence": "\"reflective surfaces can bounce heat onto pedestrians at street level\"."
+    },
+    {
+      "id": "lc-q7",
+      "number": 7,
+      "type": "note-completion",
+      "prompt": "Singapore's programme combining water treatment with public space is called the ______ programme.",
+      "answer": "ABC",
+      "acceptedAnswers": ["abc"],
+      "wordLimit": 1,
+      "explanation": "The lecturer mentions Singapore's ABC programme.",
+      "evidence": "\"Singapore's ABC programme is a well-documented example\"."
+    },
+    {
+      "id": "lc-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "What does the lecturer say about individual actions such as painting one roof?",
+      "options": [
+        { "id": "A", "text": "They make little measurable difference." },
+        { "id": "B", "text": "They are the most important step." },
+        { "id": "C", "text": "They should be banned." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Single actions make little measurable difference; coordination at neighbourhood scale matters.",
+      "evidence": "\"Individual actions such as painting one roof make little measurable difference.\""
+    },
+    {
+      "id": "lc-q9",
+      "number": 9,
+      "type": "sentence-completion",
+      "prompt": "Coordinated interventions require planning rules, long-term budgets and cooperation between ______.",
+      "answer": "agencies",
+      "acceptedAnswers": ["agencies"],
+      "wordLimit": 1,
+      "explanation": "The lecturer lists cooperation between agencies.",
+      "evidence": "\"cooperation between agencies that do not always share the same priorities\"."
+    },
+    {
+      "id": "lc-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "What does the lecturer call the cheapest option?",
+      "options": [
+        { "id": "A", "text": "Planting new trees" },
+        { "id": "B", "text": "Protecting existing trees" },
+        { "id": "C", "text": "Building flood defences" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The cheapest option is usually to protect the trees you already have.",
+      "evidence": "\"the cheapest option is usually to protect the trees you already have\"."
+    }
+  ]
+}

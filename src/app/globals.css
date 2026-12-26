@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-streak: var(--streak);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-skill-listening: var(--skill-listening);
+  --color-skill-speaking: var(--skill-speaking);
+  --color-skill-reading: var(--skill-reading);
+  --color-skill-writing: var(--skill-writing);
+
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-ui), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-reading), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --background: #fbf8f1;
+  --foreground: #14201c;
+  --surface: #ffffff;
+  --surface-2: #f2ecdd;
+
+  --card: #ffffff;
+  --card-foreground: #14201c;
+  --muted: #f2ecdd;
+  --muted-foreground: #56625d;
+
+  --accent: #b5f23d;
+  --accent-foreground: #0b0f0e;
+  --accent-strong: #1b7f3b;
+
+  --border: #e7e0d0;
+  --input: #cfc5af;
+  --ring: #1b7f3b;
+
+  --streak: #e8590c;
+  --success: #1f7a3d;
+  --warning: #a86a00;
+  --danger: #c22a30;
+
+  --skill-listening: #00a57a;
+  --skill-speaking: #f57c00;
+  --skill-reading: #3d6bff;
+  --skill-writing: #d6249f;
+
+  --heat-0: #eee7d6;
+  --heat-1: #ddf3ab;
+  --heat-2: #c9ee73;
+  --heat-3: #b5f23d;
+  --heat-4: #86c318;
+
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-card-value: 0 1px 0 0 rgba(20, 32, 28, 0.05), 0 10px 24px -16px rgba(20, 32, 28, 0.25);
+  --ink-shadow: #14201c;
+}
+
+.dark {
+  --background: #0b0f0e;
+  --foreground: #f4f1ea;
+  --surface: #121817;
+  --surface-2: #1a2220;
+
+  --card: #121817;
+  --card-foreground: #f4f1ea;
+  --muted: #1a2220;
+  --muted-foreground: #a3ada9;
+
+  --accent: #b5f23d;
+  --accent-foreground: #0b0f0e;
+  --accent-strong: #b5f23d;
+
+  --border: #26312e;
+  --input: #33403c;
+  --ring: #b5f23d;
+
+  --streak: #ff8a3d;
+  --success: #4ade80;
+  --warning: #ffc53d;
+  --danger: #ff6b6b;
+
+  --skill-listening: #2ee6a8;
+  --skill-speaking: #ffa23a;
+  --skill-reading: #7c9bff;
+  --skill-writing: #ff5cc2;
+
+  --heat-0: #1a2220;
+  --heat-1: #2f3f1c;
+  --heat-2: #4d6b1c;
+  --heat-3: #7ea926;
+  --heat-4: #b5f23d;
+
+  --shadow-card-value: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 16px 32px -20px rgba(0, 0, 0, 0.9);
+  --ink-shadow: #000000;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    background-image: var(--paper-grain);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.prose-reading {
+  font-family: var(--font-serif);
+  line-height: 1.8;
+}
+
+/* One lime highlighter swipe behind a keyword */
+.hl {
+  background-image: linear-gradient(
+    transparent 56%,
+    color-mix(in oklab, var(--accent) 88%, transparent) 56%
+  );
+  background-repeat: no-repeat;
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Field journal card */
+.paper {
+  background-color: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card-value);
+}
+
+.paper-ink {
+  border-color: color-mix(in oklab, var(--foreground) 22%, var(--border));
+}
+
+/* Sticker badge */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 75%, transparent);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+/* Primary tactile stamp button */
+.stamp-btn {
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 80%, transparent);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 0 color-mix(in oklab, var(--foreground) 78%, transparent);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.stamp-btn:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.stamp-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 color-mix(in oklab, var(--foreground) 78%, transparent);
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #14201c !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .paper,
+  .paper-ink,
+  .sticker {
+    background: #ffffff !important;
+    color: #14201c !important;
+    box-shadow: none !important;
+    border-color: #cfc5af !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "study-project",
+  "skill": "listening",
+  "title": "Part 3 — Planning a study project",
+  "level": "medium",
+  "part": 3,
+  "topic": "academic discussion",
+  "minutes": 10,
+  "bandTarget": 6.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["methodology", "questionnaire", "sample", "hypothesis"],
+  "script": [
+    { "speaker": "TUTOR", "text": "So, how is the project on commuting coming along?", "marker": "0:00" },
+    { "speaker": "MAYA", "text": "We've written the introduction, but we're stuck on the methodology. I wanted to use a questionnaire, but Tom thinks interviews would be better.", "marker": "0:06" },
+    { "speaker": "TOM", "text": "I just think questionnaires give shallow answers. But Maya's right that interviews take a lot of time, and we only have five weeks.", "marker": "0:18" },
+    { "speaker": "TUTOR", "text": "Why not do both? A short questionnaire for the whole sample, then interviews with a small group to explore the patterns it reveals.", "marker": "0:30" },
+    { "speaker": "MAYA", "text": "That would work. We were planning to survey two hundred commuters at the station, but we could reduce that to one hundred and fifty.", "marker": "0:44" },
+    { "speaker": "TOM", "text": "Actually, the station manager said we can only approach people outside the ticket barriers, so the numbers might be lower than we hoped.", "marker": "0:56" },
+    { "speaker": "TUTOR", "text": "Keep the sampling realistic and describe the limitations honestly. That's more important than a big number. What about your literature review?", "marker": "1:08" },
+    { "speaker": "MAYA", "text": "We've read most of the key studies. The one gap is research on cycling to work in smaller towns.", "marker": "1:24" },
+    { "speaker": "TUTOR", "text": "There's a good recent paper by Dr Okafor on exactly that. I'll email you the reference. Have you thought about your hypothesis?", "marker": "1:34" },
+    { "speaker": "TOM", "text": "We think people who commute by bicycle are more satisfied with their journey than those who drive, but the effect may disappear in winter.", "marker": "1:50" },
+    { "speaker": "TUTOR", "text": "That's testable. Just be careful with the word 'satisfied' — define it clearly in terms of journey time, cost and stress.", "marker": "2:05" },
+    { "speaker": "MAYA", "text": "One more thing: the ethics form. Do we need approval before we start collecting data?", "marker": "2:18" },
+    { "speaker": "TUTOR", "text": "Yes, absolutely. Submit it by Friday. Once it's approved, you can start the following Monday.", "marker": "2:26" }
+  ],
+  "questions": [
+    {
+      "id": "sp-q1",
+      "number": 1,
+      "type": "multiple-choice-single",
+      "prompt": "What is the students' main problem at the start of the conversation?",
+      "options": [
+        { "id": "A", "text": "They disagree about the research method." },
+        { "id": "B", "text": "They cannot find any participants." },
+        { "id": "C", "text": "They have lost their notes." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Maya says she is stuck because she wants questionnaires while Tom prefers interviews.",
+      "evidence": "MAYA: \"I wanted to use a questionnaire, but Tom thinks interviews would be better.\""
+    },
+    {
+      "id": "sp-q2",
+      "number": 2,
+      "type": "multiple-choice-single",
+      "prompt": "What does the tutor suggest?",
+      "options": [
+        { "id": "A", "text": "Using only questionnaires" },
+        { "id": "B", "text": "Combining questionnaires with interviews" },
+        { "id": "C", "text": "Changing the project topic" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The tutor proposes a short questionnaire for the whole sample plus interviews with a small group.",
+      "evidence": "TUTOR: \"Why not do both? A short questionnaire for the whole sample, then interviews...\""
+    },
+    {
+      "id": "sp-q3",
+      "number": 3,
+      "type": "note-completion",
+      "prompt": "They plan to survey ______ commuters at the station instead of two hundred.",
+      "answer": "150",
+      "acceptedAnswers": ["150"],
+      "wordLimit": 1,
+      "explanation": "Maya suggests reducing the survey to one hundred and fifty commuters.",
+      "evidence": "MAYA: \"we could reduce that to one hundred and fifty\"."
+    },
+    {
+      "id": "sp-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "What restriction does the station manager mention?",
+      "options": [
+        { "id": "A", "text": "Surveys must happen outside the ticket barriers." },
+        { "id": "B", "text": "Only students can be interviewed." },
+        { "id": "C", "text": "Surveys must finish by ten o'clock." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Tom says they can only approach people outside the ticket barriers.",
+      "evidence": "TOM: \"we can only approach people outside the ticket barriers\"."
+    },
+    {
+      "id": "sp-q5",
+      "number": 5,
+      "type": "sentence-completion",
+      "prompt": "The tutor says it is more important to describe the ______ honestly than to have a big sample.",
+      "answer": "limitations",
+      "acceptedAnswers": ["limitations"],
+      "wordLimit": 2,
+      "explanation": "The tutor values honest description of limitations over a large number.",
+      "evidence": "TUTOR: \"describe the limitations honestly. That's more important than a big number.\""
+    },
+    {
+      "id": "sp-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "Which research gap have the students noticed?",
+      "options": [
+        { "id": "A", "text": "Cycling to work in smaller towns" },
+        { "id": "B", "text": "Driving in capital cities" },
+        { "id": "C", "text": "Bus fares in rural areas" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Maya says the gap is research on cycling to work in smaller towns.",
+      "evidence": "MAYA: \"The one gap is research on cycling to work in smaller towns.\""
+    },
+    {
+      "id": "sp-q7",
+      "number": 7,
+      "type": "note-completion",
+      "prompt": "The tutor will email a reference by Dr ______.",
+      "answer": "Okafor",
+      "acceptedAnswers": ["okafor"],
+      "wordLimit": 1,
+      "explanation": "The tutor mentions a recent paper by Dr Okafor.",
+      "evidence": "TUTOR: \"There's a good recent paper by Dr Okafor on exactly that.\""
+    },
+    {
+      "id": "sp-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "What is the students' hypothesis?",
+      "options": [
+        { "id": "A", "text": "Cyclists are more satisfied than drivers, except possibly in winter." },
+        { "id": "B", "text": "Drivers always enjoy commuting more than cyclists." },
+        { "id": "C", "text": "Journey time has no effect on satisfaction." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Tom says cyclists may be more satisfied, but the effect may disappear in winter.",
+      "evidence": "TOM: \"people who commute by bicycle are more satisfied ... but the effect may disappear in winter\"."
+    },
+    {
+      "id": "sp-q9",
+      "number": 9,
+      "type": "sentence-completion",
+      "prompt": "The tutor advises defining 'satisfied' in terms of journey time, cost and ______.",
+      "answer": "stress",
+      "acceptedAnswers": ["stress"],
+      "wordLimit": 1,
+      "explanation": "The tutor lists journey time, cost and stress.",
+      "evidence": "TUTOR: \"define it clearly in terms of journey time, cost and stress\"."
+    },
+    {
+      "id": "sp-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "When can the students start collecting data?",
+      "options": [
+        { "id": "A", "text": "Immediately" },
+        { "id": "B", "text": "The Monday after ethics approval" },
+        { "id": "C", "text": "Only after the final report is written" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The tutor says to submit the ethics form by Friday; once approved, data collection can start the following Monday.",
+      "evidence": "TUTOR: \"Once it's approved, you can start the following Monday.\""
+    }
+  ]
+}

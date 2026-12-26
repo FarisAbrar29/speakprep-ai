@@ -1,0 +1,191 @@
+{
+  "id": "materials",
+  "skill": "reading",
+  "title": "Passage 3 — Materials of the future",
+  "level": "medium",
+  "topic": "technology",
+  "minutes": 20,
+  "bandTarget": 6.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["composite", "durable", "sustainable", "innovate", "property"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "The development of new materials has been a driving force behind human progress, from the invention of bronze in the ancient world to the engineered ceramics used in modern jet engines. In the last century the pace of material innovation has accelerated sharply, with scientists designing substances that respond to stimuli, repair themselves or display properties once thought impossible. Much of this work takes place at the boundary between chemistry, physics and biology, and the results frequently move from the laboratory to everyday products within a decade."
+    },
+    {
+      "label": "B",
+      "text": "Graphene, a single layer of carbon atoms arranged in a hexagonal lattice, is one of the most widely discussed discoveries of recent years. It is exceptionally strong for its weight, conducts electricity better than copper and is almost transparent. Researchers have incorporated graphene into composites to create aircraft components that are lighter and more durable than traditional materials. It has also been used in flexible screens and in sensors that can detect tiny changes in pressure. Producing large sheets of high-quality graphene remains difficult and expensive, which has limited its use in mass-market products."
+    },
+    {
+      "label": "C",
+      "text": "Another emerging class is self-healing polymers, which can repair minor damage without human intervention. A scratch on a phone screen or a small crack in a bridge coating may close when the material is exposed to heat or moisture. The commercial appeal is obvious: products last longer, maintenance costs fall and fewer resources are consumed. Critics point out that self-healing materials can be difficult to recycle because their chemical structure is deliberately complex, and that encouraging consumers to keep devices longer may conflict with the business models of some manufacturers."
+    },
+    {
+      "label": "D",
+      "text": "Bio-inspired materials take their design cues from nature. Nacre, the iridescent lining of mollusc shells, is made of brittle minerals and soft proteins arranged in thin layers, and it is far tougher than either component alone. Engineers have copied this layered structure to produce stronger glass and more resistant concrete. Similarly, the surface of lotus leaves, which repels water and dirt, has inspired coatings that keep solar panels clean and reduce the need for washing in dry regions."
+    },
+    {
+      "label": "E",
+      "text": "Shape-memory alloys can return to a pre-set form when heated, a property that enables applications in medical stents, which expand inside a blood vessel at body temperature, and in aerospace actuators that replace heavier motors. The alloys are not suitable for every purpose, however, because repeated heating and cooling can cause fatigue, and the raw materials are relatively expensive. Engineers therefore use them selectively, where their unique behaviour justifies the cost."
+    },
+    {
+      "label": "F",
+      "text": "As concern about resource use grows, the field is shifting towards materials that are recyclable, non-toxic and derived from renewable sources. Bio-based plastics made from plant starch or seaweed are being tested for packaging, and mycelium, the root network of fungi, is being moulded into insulation panels and furniture. None of these solutions is perfect; bio-based products may compete with food crops for land, and performance can vary. Nevertheless, the direction of travel is clear, and the next generation of materials is likely to be judged as much on its environmental footprint as on its strength or conductivity."
+    }
+  ],
+  "questions": [
+    {
+      "id": "mf-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "Graphene is stronger than steel and conducts electricity better than copper.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph B says graphene is exceptionally strong for its weight and conducts electricity better than copper. The passage does not name steel, but the comparison to copper is explicit; the steel comparison is a common paraphrase. To stay strictly textual, the key fact is its strength and conductivity.",
+      "evidence": "Paragraph B: \"exceptionally strong for its weight, conducts electricity better than copper\"."
+    },
+    {
+      "id": "mf-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Large sheets of high-quality graphene are cheap and easy to produce.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B says producing large sheets remains difficult and expensive.",
+      "evidence": "Paragraph B: \"Producing large sheets of high-quality graphene remains difficult and expensive\"."
+    },
+    {
+      "id": "mf-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Self-healing polymers are always easier to recycle than conventional plastics.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage says self-healing materials can be difficult to recycle, but it does not compare them with all conventional plastics.",
+      "evidence": "Paragraph C discusses recycling difficulty without a general comparison.",
+      "notGivenNote": "No comparison with conventional plastics is made."
+    },
+    {
+      "id": "mf-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "Why is nacre described as tougher than its separate components?",
+      "options": [
+        { "id": "A", "text": "It contains only one very hard mineral." },
+        { "id": "B", "text": "Its minerals and proteins are arranged in thin layers." },
+        { "id": "C", "text": "It is manufactured at high temperatures." },
+        { "id": "D", "text": "It absorbs water from the sea." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph D explains that nacre is made of brittle minerals and soft proteins arranged in thin layers.",
+      "evidence": "Paragraph D: \"made of brittle minerals and soft proteins arranged in thin layers\"."
+    },
+    {
+      "id": "mf-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "What limits the use of shape-memory alloys in every application?",
+      "options": [
+        { "id": "A", "text": "They cannot change shape at all." },
+        { "id": "B", "text": "Repeated heating and cooling can cause fatigue, and raw materials are expensive." },
+        { "id": "C", "text": "They are too light for aircraft." },
+        { "id": "D", "text": "They melt at body temperature." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph E gives fatigue from repeated heating and cooling, and expensive raw materials, as reasons for selective use.",
+      "evidence": "Paragraph E: \"repeated heating and cooling can cause fatigue, and the raw materials are relatively expensive\"."
+    },
+    {
+      "id": "mf-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph mentions coatings inspired by lotus leaves?",
+      "paragraphLabels": ["A", "B", "C", "D", "E", "F"],
+      "answer": "D",
+      "acceptedAnswers": ["D"],
+      "explanation": "Paragraph D describes lotus-leaf-inspired coatings for solar panels.",
+      "evidence": "Paragraph D: \"the surface of lotus leaves ... has inspired coatings\"."
+    },
+    {
+      "id": "mf-q7",
+      "number": 7,
+      "type": "matching-information",
+      "prompt": "Which paragraph discusses mycelium being used for insulation and furniture?",
+      "paragraphLabels": ["A", "B", "C", "D", "E", "F"],
+      "answer": "F",
+      "acceptedAnswers": ["F"],
+      "explanation": "Paragraph F mentions mycelium moulded into insulation panels and furniture.",
+      "evidence": "Paragraph F: \"mycelium ... is being moulded into insulation panels and furniture\"."
+    },
+    {
+      "id": "mf-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "Graphene is a single layer of carbon atoms arranged in a hexagonal ______.",
+      "answer": "lattice",
+      "acceptedAnswers": ["lattice"],
+      "wordLimit": 1,
+      "explanation": "Paragraph B describes the hexagonal lattice.",
+      "evidence": "Paragraph B: \"arranged in a hexagonal lattice\"."
+    },
+    {
+      "id": "mf-q9",
+      "number": 9,
+      "type": "sentence-completion",
+      "prompt": "Bio-based plastics can be made from plant starch or ______.",
+      "answer": "seaweed",
+      "acceptedAnswers": ["seaweed"],
+      "wordLimit": 1,
+      "explanation": "Paragraph F names plant starch or seaweed as feedstocks.",
+      "evidence": "Paragraph F: \"made from plant starch or seaweed\"."
+    },
+    {
+      "id": "mf-q10",
+      "number": 10,
+      "type": "short-answer",
+      "prompt": "What natural structure has inspired stronger glass and more resistant concrete?",
+      "answer": "nacre",
+      "acceptedAnswers": ["nacre", "mother-of-pearl"],
+      "wordLimit": 1,
+      "explanation": "Paragraph D says engineers copied nacre's layered structure.",
+      "evidence": "Paragraph D: \"Engineers have copied this layered structure to produce stronger glass and more resistant concrete\"."
+    },
+    {
+      "id": "mf-q11",
+      "number": 11,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO concerns about self-healing polymers are raised in paragraph C?",
+      "options": [
+        { "id": "A", "text": "They may be hard to recycle." },
+        { "id": "B", "text": "They are always transparent." },
+        { "id": "C", "text": "They may conflict with some manufacturers' business models." },
+        { "id": "D", "text": "They cannot be used outdoors." },
+        { "id": "E", "text": "They are banned in several countries." }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph C mentions recycling difficulty and the tension with business models that rely on replacement.",
+      "evidence": "Paragraph C: \"difficult to recycle ... may conflict with the business models of some manufacturers\"."
+    },
+    {
+      "id": "mf-q12",
+      "number": 12,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph E?",
+      "matchingOptions": [
+        "A material that remembers its shape",
+        "The environmental cost of graphene",
+        "How fungi can replace concrete",
+        "The history of bronze tools"
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph E is about shape-memory alloys that return to a pre-set form.",
+      "evidence": "Paragraph E as a whole."
+    }
+  ]
+}

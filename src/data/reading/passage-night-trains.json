@@ -1,0 +1,160 @@
+{
+  "id": "night-trains",
+  "skill": "reading",
+  "title": "Passage 5 — The return of the night train",
+  "level": "medium",
+  "topic": "travel & transport",
+  "minutes": 20,
+  "bandTarget": 6,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["infrastructure", "emission", "sustainable", "significant"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "For much of the twentieth century, sleeper trains carried passengers across Europe in comfort, linking capitals that were otherwise separated by long daytime journeys. From the 1970s onwards, however, they went into decline. Cheap flights, high track-access charges and ageing rolling stock made night services difficult to operate profitably, and one country after another withdrew its carriages. By 2015 only a handful of routes survived, mostly in central and eastern Europe."
+    },
+    {
+      "label": "B",
+      "text": "The picture has changed surprisingly quickly. Several new services have opened since 2020, including routes linking Vienna with Paris and Berlin with Brussels. National railways in Austria, Sweden and France have restored carriages or ordered new ones, and a handful of private operators have entered the market. Demand has been strong: some summer services sold out months in advance, and operators report that passengers are a mix of business travellers, families and students."
+    },
+    {
+      "label": "C",
+      "text": "Several forces explain the revival. Environmental concern is one. A night train produces a fraction of the carbon emissions of an equivalent short-haul flight, and some travellers are willing to pay a premium for that difference. Another factor is the inconvenience of flying: airports are often far from city centres, security queues are unpredictable, and a journey that involves a flight plus transfers can consume an entire day. A sleeper train leaves in the evening and arrives in the centre of the destination city in the morning, which saves both time and a hotel bill."
+    },
+    {
+      "label": "D",
+      "text": "Operators still face obstacles. A train crossing three countries must deal with three sets of safety rules, signalling systems and ticket-allocation arrangements, and negotiating paths through busy freight corridors is slow. Carriages themselves are expensive and take years to build; a single new sleeper vehicle can cost more than a suburban house. Labour costs are high because overnight services need staff awake through the night, and profitability is fragile outside peak seasons."
+    },
+    {
+      "label": "E",
+      "text": "Governments have started to treat the question as a matter of policy rather than nostalgia. Some have reduced track charges for overnight services, and cross-border working groups have been set up to simplify licensing. Whether these measures will be enough is unclear. Even optimists concede that night trains will remain a niche product rather than a mass replacement for aviation, but a niche that serves a real demand: comfortable, low-emission travel between European cities, arriving rested and ready for the day. For passengers, the appeal is easy to understand. A sleeper removes the least pleasant parts of a long journey — the early start, the airport transfer, the anonymous hotel — and replaces them with a dinner in a dining car and a window that shows the countryside sliding past. Whether that experience can be delivered at a price most travellers will pay is the question on which the revival ultimately depends."
+    }
+  ],
+  "questions": [
+    {
+      "id": "nt-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "Sleeper trains declined after the 1970s partly because of competition from cheap flights.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A lists cheap flights among the reasons for the decline.",
+      "evidence": "Paragraph A: \"Cheap flights, high track-access charges and ageing rolling stock made night services difficult to operate profitably\"."
+    },
+    {
+      "id": "nt-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Night trains always make a profit throughout the year.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph D states that profitability is fragile outside peak seasons.",
+      "evidence": "Paragraph D: \"profitability is fragile outside peak seasons\"."
+    },
+    {
+      "id": "nt-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Every European government has banned short-haul flights.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage mentions reduced track charges and working groups, but says nothing about banning flights.",
+      "evidence": "Paragraph E discusses policy support without mentioning flight bans.",
+      "notGivenNote": "No flight ban is mentioned anywhere in the passage."
+    },
+    {
+      "id": "nt-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "What advantage of night trains over flights does paragraph C mention?",
+      "options": [
+        { "id": "A", "text": "They are always cheaper than a flight." },
+        { "id": "B", "text": "They leave in the evening and arrive in a city centre in the morning." },
+        { "id": "C", "text": "They carry more luggage than aircraft." },
+        { "id": "D", "text": "They offer faster journeys than flying." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph C says a sleeper leaves in the evening and arrives in the centre of the destination city in the morning.",
+      "evidence": "Paragraph C: \"A sleeper train leaves in the evening and arrives in the centre of the destination city in the morning\"."
+    },
+    {
+      "id": "nt-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "Which operational problem is described in paragraph D?",
+      "options": [
+        { "id": "A", "text": "Passengers dislike sleeping on trains." },
+        { "id": "B", "text": "Crossing several countries means dealing with different rules and systems." },
+        { "id": "C", "text": "Night trains use too little energy." },
+        { "id": "D", "text": "There are not enough passengers." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph D explains that a train crossing three countries faces three sets of rules and systems.",
+      "evidence": "Paragraph D: \"A train crossing three countries must deal with three sets of safety rules, signalling systems and ticket-allocation arrangements\"."
+    },
+    {
+      "id": "nt-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph gives examples of new routes opened since 2020?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph B lists new services such as Vienna–Paris and Berlin–Brussels.",
+      "evidence": "Paragraph B: \"including routes linking Vienna with Paris and Berlin with Brussels\"."
+    },
+    {
+      "id": "nt-q7",
+      "number": 7,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains why operators face high labour costs?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "D",
+      "acceptedAnswers": ["D"],
+      "explanation": "Paragraph D says overnight services need staff awake through the night.",
+      "evidence": "Paragraph D: \"overnight services need staff awake through the night\"."
+    },
+    {
+      "id": "nt-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "A night train produces a fraction of the carbon ______ of an equivalent short-haul flight.",
+      "answer": "emissions",
+      "acceptedAnswers": ["emissions"],
+      "wordLimit": 1,
+      "explanation": "Paragraph C compares carbon emissions with those of a short-haul flight.",
+      "evidence": "Paragraph C: \"a fraction of the carbon emissions of an equivalent short-haul flight\"."
+    },
+    {
+      "id": "nt-q9",
+      "number": 9,
+      "type": "short-answer",
+      "prompt": "What can cost more than a suburban house, according to paragraph D?",
+      "answer": "sleeper vehicle",
+      "acceptedAnswers": ["sleeper vehicle", "carriage"],
+      "wordLimit": 2,
+      "explanation": "Paragraph D says a single new sleeper vehicle can cost more than a suburban house.",
+      "evidence": "Paragraph D: \"a single new sleeper vehicle can cost more than a suburban house\"."
+    },
+    {
+      "id": "nt-q10",
+      "number": 10,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO policy measures have governments taken, according to paragraph E?",
+      "options": [
+        { "id": "A", "text": "Reducing track charges for overnight services" },
+        { "id": "B", "text": "Buying all private rail operators" },
+        { "id": "C", "text": "Setting up cross-border working groups" },
+        { "id": "D", "text": "Banning night flights" },
+        { "id": "E", "text": "Closing regional airports" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph E mentions reduced track charges and cross-border working groups.",
+      "evidence": "Paragraph E: \"Some have reduced track charges for overnight services, and cross-border working groups have been set up\"."
+    }
+  ]
+}

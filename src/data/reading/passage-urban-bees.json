@@ -1,0 +1,164 @@
+{
+  "id": "urban-bees",
+  "skill": "reading",
+  "title": "Passage 1 — Urban bees",
+  "level": "easy",
+  "topic": "environment",
+  "minutes": 20,
+  "bandTarget": 5.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["pollinator", "biodiversity", "habitat", "pesticide", "forage"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "Bees have become an increasingly important topic in urban ecology over the past two decades. Once considered exclusively rural insects, honeybees and solitary bee species are now commonly found in cities around the world. Urban beekeeping has grown popular as a way to support pollinator populations and produce local honey. Cities such as London, Berlin and Paris have seen a significant rise in rooftop hives since 2010. Supporters argue that city hives reconnect residents with food production and draw attention to the wider problem of declining insect numbers."
+    },
+    {
+      "label": "B",
+      "text": "However, urban environments present unique challenges for bees. Pesticide use in public parks, a lack of diverse forage and air pollution can all affect bee health. Researchers have found that urban bees often have shorter lifespans than their rural counterparts, although the picture is complicated by differences in climate and food supply. Colonies in highly built-up areas may also struggle to find enough water during hot summers, and artificial surfaces can raise nest temperatures."
+    },
+    {
+      "label": "C",
+      "text": "Even so, cities can be surprisingly good habitats when they are managed well. Gardens with native plants, flower-rich road verges and green roofs provide essential food and nesting sites. Some municipalities have planted wildflower strips along railway lines and in cemeteries, turning overlooked spaces into feeding corridors. Residential balconies planted with lavender, rosemary and thyme can support small populations of solitary bees, which nest in hollow stems and bare soil rather than in hives."
+    },
+    {
+      "label": "D",
+      "text": "A growing number of cities have introduced bee-friendly policies, including reduced mowing schedules and restrictions on certain neonicotinoid insecticides. Berlin, for example, changed its public green-space contracts to favour native flowering plants, while several British councils have created pollinator action plans. These measures are relatively cheap, and they often improve the city for other insects and birds as well."
+    },
+    {
+      "label": "E",
+      "text": "Scientists caution that urban beekeeping is not a substitute for protecting wild pollinators. Honeybee hives can compete with wild bees for limited nectar, and a focus on honey production may distract from the more urgent task of preserving diverse habitats. As climate change alters flowering times, the ability of cities to provide reliable food sources throughout the year may become increasingly important. For now, the evidence suggests that thoughtful urban planning, rather than simply adding more hives, offers the best chance of helping bees thrive."
+    },
+    {
+      "label": "F",
+      "text": "Practical advice for city residents is gradually becoming more widely available. Local wildlife trusts run workshops on identifying common bee species and on building simple nest boxes from bamboo canes and untreated wood. Schools have begun to incorporate pollinator gardens into their science lessons, giving children a direct role in planting and monitoring flowers. Community groups in some neighbourhoods keep records of which plants attract the greatest variety of insects, and these records are shared online so that other streets can copy successful designs. Such projects are modest in scale, but their cumulative effect may be considerable, especially when they are linked across a district. The wider lesson is that a city does not need to choose between density and nature; with careful design, the two can coexist, and the insects that move between them help to keep urban green space healthy."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ub-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "Urban beekeeping has become more common in cities such as London, Berlin and Paris since 2010.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A says these cities have seen a significant rise in rooftop hives since 2010.",
+      "evidence": "Paragraph A: \"Cities such as London, Berlin and Paris have seen a significant rise in rooftop hives since 2010.\""
+    },
+    {
+      "id": "ub-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Urban bees always live longer than bees in the countryside.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B states the opposite: urban bees often have shorter lifespans than rural bees.",
+      "evidence": "Paragraph B: \"urban bees often have shorter lifespans than their rural counterparts\"."
+    },
+    {
+      "id": "ub-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "All city councils in Europe have banned neonicotinoid insecticides.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage mentions restrictions in some cities but does not say that all European councils have banned them.",
+      "evidence": "Paragraph D mentions \"restrictions on certain neonicotinoid insecticides\" without a Europe-wide claim.",
+      "notGivenNote": "No information is given about every council in Europe."
+    },
+    {
+      "id": "ub-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "According to paragraph B, which problem can affect bees in highly built-up areas?",
+      "options": [
+        { "id": "A", "text": "A shortage of water in hot weather" },
+        { "id": "B", "text": "Too many wildflowers" },
+        { "id": "C", "text": "Excessive shade from trees" },
+        { "id": "D", "text": "A lack of beekeepers" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph B says colonies may struggle to find enough water during hot summers.",
+      "evidence": "Paragraph B: \"Colonies in highly built-up areas may also struggle to find enough water during hot summers\"."
+    },
+    {
+      "id": "ub-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "What does paragraph C suggest about residential balconies?",
+      "options": [
+        { "id": "A", "text": "They are unsuitable for any kind of bee." },
+        { "id": "B", "text": "They can support some solitary bees if planted appropriately." },
+        { "id": "C", "text": "They should be used only for honeybee hives." },
+        { "id": "D", "text": "They reduce the need for green roofs." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph C says balconies planted with lavender, rosemary and thyme can support small populations of solitary bees.",
+      "evidence": "Paragraph C: \"Residential balconies planted with lavender, rosemary and thyme can support small populations of solitary bees\"."
+    },
+    {
+      "id": "ub-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph mentions changes to public green-space contracts in Berlin?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "D",
+      "acceptedAnswers": ["D"],
+      "explanation": "Paragraph D describes Berlin changing its public green-space contracts to favour native flowering plants.",
+      "evidence": "Paragraph D: \"Berlin, for example, changed its public green-space contracts to favour native flowering plants\"."
+    },
+    {
+      "id": "ub-q7",
+      "number": 7,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains why honeybee hives may not help wild pollinators?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "E",
+      "acceptedAnswers": ["E"],
+      "explanation": "Paragraph E warns that honeybee hives can compete with wild bees for limited nectar.",
+      "evidence": "Paragraph E: \"Honeybee hives can compete with wild bees for limited nectar\"."
+    },
+    {
+      "id": "ub-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "Some municipalities have planted wildflower strips along railway lines and in cemeteries, turning overlooked spaces into feeding ______.",
+      "answer": "corridors",
+      "acceptedAnswers": ["corridors"],
+      "wordLimit": 1,
+      "explanation": "The passage says these spaces become feeding corridors.",
+      "evidence": "Paragraph C: \"turning overlooked spaces into feeding corridors\"."
+    },
+    {
+      "id": "ub-q9",
+      "number": 9,
+      "type": "short-answer",
+      "prompt": "What kind of insects does the passage say nest in hollow stems and bare soil?",
+      "answer": "solitary bees",
+      "acceptedAnswers": ["solitary bees", "bees"],
+      "wordLimit": 2,
+      "explanation": "Paragraph C says solitary bees nest in hollow stems and bare soil rather than in hives.",
+      "evidence": "Paragraph C: \"solitary bees, which nest in hollow stems and bare soil\"."
+    },
+    {
+      "id": "ub-q10",
+      "number": 10,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO factors does the passage mention as challenges for urban bees?",
+      "options": [
+        { "id": "A", "text": "Pesticide use" },
+        { "id": "B", "text": "Lack of diverse forage" },
+        { "id": "C", "text": "Too many beekeepers" },
+        { "id": "D", "text": "Cold winters" },
+        { "id": "E", "text": "Air pollution" }
+      ],
+      "answer": ["A", "B"],
+      "acceptedAnswers": ["A", "B"],
+      "explanation": "Paragraph B lists pesticide use, a lack of diverse forage and air pollution among the challenges; the question asks for two.",
+      "evidence": "Paragraph B: \"Pesticide use in public parks, a lack of diverse forage and air pollution can all affect bee health\"."
+    }
+  ]
+}

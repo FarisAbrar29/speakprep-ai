@@ -1,0 +1,185 @@
+{
+  "id": "placement-v1",
+  "title": "Tes penempatan mini",
+  "description": "Delapan soal singkat untuk menebak level awalmu. Ini bukan skor band resmi.",
+  "questions": [
+    {
+      "id": "pl-reading-1",
+      "number": 1,
+      "skill": "reading",
+      "level": "easy",
+      "type": "true-false-not-given",
+      "context": "The town library opened a rooftop garden in 2019. It was funded by a local charity and now grows herbs for the community kitchen. The garden is open to volunteers on weekday mornings only.",
+      "prompt": "The rooftop garden receives money from the town council.",
+      "options": [
+        { "id": "TRUE", "text": "True" },
+        { "id": "FALSE", "text": "False" },
+        { "id": "NOT GIVEN", "text": "Not Given" }
+      ],
+      "answer": "NOT GIVEN",
+      "explanation": "Teks menyebut garden didanai charity, tetapi tidak pernah menyebut dewan kota. Karena informasinya tidak ada, jawabannya Not Given.",
+      "evidence": "\"It was funded by a local charity\" — tidak ada informasi tentang town council.",
+      "optionNotes": {
+        "TRUE": "Tidak ada kalimat yang mengatakan dewan kota memberi dana.",
+        "FALSE": "Teks tidak mengatakan sebaliknya; teks hanya diam tentang dewan kota. Diam bukan berarti salah.",
+        "NOT GIVEN": "Kunci. Dana dari charity disebut, sumber lain tidak dibahas."
+      }
+    },
+    {
+      "id": "pl-reading-2",
+      "number": 2,
+      "skill": "reading",
+      "level": "medium",
+      "type": "multiple-choice-single",
+      "context": "Researchers compared 40 office workers who held one meeting on foot each week with a control group. After eight weeks, the walking group reported higher concentration during afternoon tasks, although the total number of meetings did not change. The researchers note that the sample was small and that participants volunteered, so the results may not apply to every workplace.",
+      "prompt": "What limitation do the researchers mention?",
+      "options": [
+        { "id": "A", "text": "The meetings were too short." },
+        { "id": "B", "text": "Participants chose to take part." },
+        { "id": "C", "text": "The study lasted too long." },
+        { "id": "D", "text": "The control group walked more." }
+      ],
+      "answer": "B",
+      "explanation": "Kalimat terakhir menyebut dua batasan: sampel kecil dan peserta ikut secara sukarela (volunteered). Opsi B adalah salah satunya.",
+      "evidence": "\"participants volunteered, so the results may not apply to every workplace\"",
+      "optionNotes": {
+        "A": "Durasi meeting tidak dibahas; yang dibahas durasi studi delapan minggu.",
+        "B": "Kunci. Peserta memilih ikut, sehingga hasilnya belum tentu berlaku umum.",
+        "C": "Delapan minggu tidak disebut terlalu lama.",
+        "D": "Teks justru membandingkan kelompok berjalan dengan kontrol, bukan mengatakan kontrol lebih banyak berjalan."
+      }
+    },
+    {
+      "id": "pl-listening-1",
+      "number": 3,
+      "skill": "listening",
+      "level": "easy",
+      "type": "multiple-choice-single",
+      "context": "RECEPTIONIST: The pool closes at six on weekdays, but on Saturdays it stays open until eight.",
+      "prompt": "When does the pool close on Saturdays?",
+      "options": [
+        { "id": "A", "text": "6 pm" },
+        { "id": "B", "text": "8 pm" },
+        { "id": "C", "text": "9 pm" }
+      ],
+      "answer": "B",
+      "explanation": "Pembicara membedakan hari biasa dan Sabtu. Untuk Sabtu, kolam tutup pukul delapan.",
+      "evidence": "\"on Saturdays it stays open until eight\"",
+      "optionNotes": {
+        "A": "Enam adalah jam tutup hari biasa, bukan Sabtu.",
+        "B": "Kunci. 'until eight' pada Sabtu.",
+        "C": "Sembilan tidak disebut sama sekali."
+      }
+    },
+    {
+      "id": "pl-listening-2",
+      "number": 4,
+      "skill": "listening",
+      "level": "medium",
+      "type": "note-completion",
+      "context": "TUTOR: Your first draft is due on the twelfth, not the fifth — I've moved it because the library workshop is that week.",
+      "prompt": "The first draft is now due on the ______.",
+      "options": [
+        { "id": "A", "text": "5th" },
+        { "id": "B", "text": "12th" },
+        { "id": "C", "text": "19th" }
+      ],
+      "answer": "B",
+      "explanation": "Tutor mengoreksi tanggal: 'the twelfth, not the fifth'. Tanggal yang berlaku adalah yang kedua belas.",
+      "evidence": "\"due on the twelfth, not the fifth\"",
+      "optionNotes": {
+        "A": "Tanggal kelima disebut sebagai tanggal lama yang dibatalkan.",
+        "B": "Kunci. 'the twelfth' adalah tanggal baru.",
+        "C": "Tanggal sembilan belas tidak disebut."
+      }
+    },
+    {
+      "id": "pl-writing-1",
+      "number": 5,
+      "skill": "writing",
+      "level": "medium",
+      "type": "multiple-choice-single",
+      "prompt": "Which sentence is grammatically correct?",
+      "options": [
+        { "id": "A", "text": "The number of applications have risen sharply." },
+        { "id": "B", "text": "The number of applications has risen sharply." },
+        { "id": "C", "text": "A number of applications has risen sharply." },
+        { "id": "D", "text": "The number of application have risen sharply." }
+      ],
+      "answer": "B",
+      "explanation": "Subjek 'the number of applications' bersifat tunggal, jadi kata kerjanya 'has'. Frasa 'a number of' baru bersifat jamak.",
+      "optionNotes": {
+        "A": "'The number' tunggal, jadi 'have' salah.",
+        "B": "Kunci. Subjek tunggal + has.",
+        "C": "'A number of applications' jamak, jadi seharusnya 'have'.",
+        "D": "'Application' seharusnya jamak dan 'have' tidak cocok dengan 'the number'."
+      }
+    },
+    {
+      "id": "pl-writing-2",
+      "number": 6,
+      "skill": "writing",
+      "level": "hard",
+      "type": "multiple-choice-single",
+      "prompt": "Which phrase is most appropriate in an Academic Writing Task 2 essay?",
+      "options": [
+        { "id": "A", "text": "Kids these days are totally obsessed with phones." },
+        { "id": "B", "text": "Young people are increasingly reliant on mobile devices." },
+        { "id": "C", "text": "Phones are, like, a big deal for youngsters." },
+        { "id": "D", "text": "Everyone knows phones are bad, right?" }
+      ],
+      "answer": "B",
+      "explanation": "Esai akademik memakai register netral-formal dan klaim yang bisa didukung. Opsi B paling tepat.",
+      "optionNotes": {
+        "A": "'Kids' dan 'totally obsessed' terlalu informal untuk esai akademik.",
+        "B": "Kunci. Kosakata formal dan klaimnya terukur.",
+        "C": "'Like' sebagai filler dan 'big deal' terlalu santai.",
+        "D": "Pertanyaan retoris dan generalisasi 'everyone knows' tidak cocok untuk esai."
+      }
+    },
+    {
+      "id": "pl-speaking-1",
+      "number": 7,
+      "skill": "speaking",
+      "level": "easy",
+      "type": "multiple-choice-single",
+      "prompt": "In Speaking Part 2, what should you do during the one-minute preparation time?",
+      "options": [
+        { "id": "A", "text": "Write out full sentences to read aloud." },
+        { "id": "B", "text": "Note a few keywords for each bullet point." },
+        { "id": "C", "text": "Start speaking immediately." },
+        { "id": "D", "text": "Memorise a prepared answer." }
+      ],
+      "answer": "B",
+      "explanation": "Satu menit dipakai untuk menulis kata kunci singkat, bukan kalimat lengkap yang membuatmu membaca.",
+      "optionNotes": {
+        "A": "Membaca kalimat lengkap membuat intonasi kaku dan sering kehabisan waktu.",
+        "B": "Kunci. Kata kunci mudah dilihat sekilas sambil berbicara.",
+        "C": "Waktu persiapan diberikan justru agar kamu bisa menyusun ide.",
+        "D": "Jawaban hafalan mudah terdeteksi dan sering tidak menjawab kartu yang diberikan."
+      }
+    },
+    {
+      "id": "pl-speaking-2",
+      "number": 8,
+      "skill": "speaking",
+      "level": "medium",
+      "type": "multiple-choice-single",
+      "prompt": "The examiner asks: “Do you enjoy cooking?” Which answer is strongest?",
+      "options": [
+        { "id": "A", "text": "Yes." },
+        { "id": "B", "text": "Yes, I do." },
+        { "id": "C", "text": "Yes — I cook most evenings, usually a simple pasta, because it helps me relax after work." },
+        { "id": "D", "text": "No, I don't know." }
+      ],
+      "answer": "C",
+      "explanation": "Jawaban terbaik memberi alasan dan contoh konkret, sehingga menunjukkan kelancaran dan kosakata.",
+      "optionNotes": {
+        "A": "Satu kata tidak memberi penguji apa pun untuk dinilai.",
+        "B": "Lebih baik, tetapi masih belum ada alasan atau contoh.",
+        "C": "Kunci. Ada jawaban, kebiasaan, contoh, dan alasan.",
+        "D": "Jawaban ini kontradiktif dan menghentikan percakapan."
+      }
+    }
+  ]
+}

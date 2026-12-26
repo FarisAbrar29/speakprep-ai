@@ -1,0 +1,190 @@
+{
+  "id": "deep-ocean",
+  "skill": "reading",
+  "title": "Passage 4 — Mapping the deep ocean",
+  "level": "hard",
+  "topic": "science",
+  "minutes": 20,
+  "bandTarget": 7.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["topography", "survey", "autonomous", "resolution", "expedition"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "The deep ocean, generally defined as water below two hundred metres, remains one of the least explored regions on Earth. Although it covers more than seventy per cent of the planet's surface, the great majority of the seafloor has never been mapped in detail. Early efforts relied on echo-sounding, which measured depth by timing a sound pulse bounced off the bottom. The technique was slow, and the resulting maps were coarse, often interpolating across tens of kilometres between individual measurements."
+    },
+    {
+      "label": "B",
+      "text": "Recent advances have transformed the picture. Multi-beam sonar systems emit dozens of sound beams at once, producing a wide swath of depth readings and revealing features only a metre across. Autonomous underwater vehicles, or AUVs, can follow pre-programmed routes for days, carrying sonar and cameras into areas that are too deep, too rough or too hazardous for crewed vessels. Satellite altimetry adds a further layer of information: by measuring tiny variations in the height of the sea surface, it can infer the presence of underwater mountains and trenches, even though its resolution is much lower than that of a ship-based survey."
+    },
+    {
+      "label": "C",
+      "text": "The practical value of detailed maps extends well beyond academic curiosity. Reliable bathymetry is essential for laying undersea cables, planning offshore wind farms and understanding how tsunamis propagate across ocean basins. It also supports fisheries management, because fish populations cluster around seamounts and ridges that are invisible from the surface. In addition, accurate maps help authorities define the limits of their continental shelves, a matter with legal and economic consequences under international law."
+    },
+    {
+      "label": "D",
+      "text": "Mapping the entire seafloor is an enormous undertaking. The Nippon Foundation-GEB Initiative, launched in 2017, set an ambitious target of completing the task by 2030. Progress depends on coordination between governments, research institutes, navies and private companies, many of which collect data for their own purposes and are not always willing to share it. Data standards and open-access policies have therefore become as important as the technology itself."
+    },
+    {
+      "label": "E",
+      "text": "Some scientists argue that the emphasis on a complete map risks overlooking the quality of the data. A coarse map produced quickly may be less useful than a detailed survey of a smaller area, particularly when the aim is to understand fragile ecosystems. Deep-sea mining, for example, requires extremely precise information about the seabed before any extraction can be responsibly considered. Others counter that a global overview, even if imperfect, provides the context needed to decide where finer surveys should be concentrated."
+    },
+    {
+      "label": "F",
+      "text": "The ocean floor is also a record of the planet's history. Sediments preserve evidence of past climates, while the magnetic patterns locked into volcanic rock reveal the slow movement of tectonic plates. Every new survey therefore contributes not only to navigation and resource management but also to our understanding of how the Earth has changed over millions of years. As one researcher observed, we have better maps of the Moon than of our own seafloor, a remark that captures both the scale of the task and the reason it matters."
+    }
+  ],
+  "questions": [
+    {
+      "id": "do-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "Most of the seafloor has not been mapped in detail.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A says the great majority of the seafloor has never been mapped in detail.",
+      "evidence": "Paragraph A: \"the great majority of the seafloor has never been mapped in detail\"."
+    },
+    {
+      "id": "do-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Satellite altimetry provides higher resolution than a ship-based survey.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B says satellite altimetry has much lower resolution than a ship-based survey.",
+      "evidence": "Paragraph B: \"its resolution is much lower than that of a ship-based survey\"."
+    },
+    {
+      "id": "do-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "The 2030 mapping target has already been achieved.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage describes the 2030 target as ambitious and discusses progress, but does not say it has been achieved.",
+      "evidence": "Paragraph D: \"set an ambitious target of completing the task by 2030\".",
+      "notGivenNote": "The passage gives no completion status for the target."
+    },
+    {
+      "id": "do-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "What advantage of AUVs is mentioned in paragraph B?",
+      "options": [
+        { "id": "A", "text": "They can operate in areas too hazardous for crewed vessels." },
+        { "id": "B", "text": "They are cheaper than echo-sounding." },
+        { "id": "C", "text": "They can map the sea surface from space." },
+        { "id": "D", "text": "They remove the need for sonar." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph B says AUVs can survey areas too deep, rough or hazardous for crewed vessels.",
+      "evidence": "Paragraph B: \"too deep, too rough or too hazardous for crewed vessels\"."
+    },
+    {
+      "id": "do-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "According to paragraph E, why do some scientists question the race for a complete map?",
+      "options": [
+        { "id": "A", "text": "They believe maps are unnecessary." },
+        { "id": "B", "text": "A coarse map may be less useful than a detailed survey of a smaller area." },
+        { "id": "C", "text": "They think satellites are better than ships." },
+        { "id": "D", "text": "They want to stop all deep-sea research." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph E contrasts a quickly produced coarse map with a detailed survey of a smaller area.",
+      "evidence": "Paragraph E: \"A coarse map produced quickly may be less useful than a detailed survey of a smaller area\"."
+    },
+    {
+      "id": "do-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph discusses the legal and economic consequences of defining continental shelf limits?",
+      "paragraphLabels": ["A", "B", "C", "D", "E", "F"],
+      "answer": "C",
+      "acceptedAnswers": ["C"],
+      "explanation": "Paragraph C mentions limits of continental shelves and consequences under international law.",
+      "evidence": "Paragraph C: \"a matter with legal and economic consequences under international law\"."
+    },
+    {
+      "id": "do-q7",
+      "number": 7,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains that ocean sediments preserve evidence of past climates?",
+      "paragraphLabels": ["A", "B", "C", "D", "E", "F"],
+      "answer": "F",
+      "acceptedAnswers": ["F"],
+      "explanation": "Paragraph F says sediments preserve evidence of past climates.",
+      "evidence": "Paragraph F: \"Sediments preserve evidence of past climates\"."
+    },
+    {
+      "id": "do-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "Satellite altimetry measures tiny variations in the height of the sea ______.",
+      "answer": "surface",
+      "acceptedAnswers": ["surface"],
+      "wordLimit": 1,
+      "explanation": "Paragraph B refers to variations in the height of the sea surface.",
+      "evidence": "Paragraph B: \"measuring tiny variations in the height of the sea surface\"."
+    },
+    {
+      "id": "do-q9",
+      "number": 9,
+      "type": "short-answer",
+      "prompt": "What do fish populations cluster around, according to paragraph C?",
+      "answer": "seamounts and ridges",
+      "acceptedAnswers": ["seamounts and ridges", "seamounts", "ridges"],
+      "wordLimit": 3,
+      "explanation": "Paragraph C says fish cluster around seamounts and ridges.",
+      "evidence": "Paragraph C: \"fish populations cluster around seamounts and ridges\"."
+    },
+    {
+      "id": "do-q10",
+      "number": 10,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph D?",
+      "matchingOptions": [
+        "The technology behind sonar",
+        "Coordination and data sharing",
+        "The history of echo-sounding",
+        "Why the ocean is deep"
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph D focuses on the coordination and data-sharing needed to map the seafloor.",
+      "evidence": "Paragraph D as a whole."
+    },
+    {
+      "id": "do-q11",
+      "number": 11,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO practical uses of seafloor maps are mentioned?",
+      "options": [
+        { "id": "A", "text": "Laying undersea cables" },
+        { "id": "B", "text": "Predicting earthquakes" },
+        { "id": "C", "text": "Planning offshore wind farms" },
+        { "id": "D", "text": "Designing aeroplanes" },
+        { "id": "E", "text": "Measuring rainfall" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph C mentions undersea cables and offshore wind farms.",
+      "evidence": "Paragraph C: \"laying undersea cables, planning offshore wind farms\"."
+    },
+    {
+      "id": "do-q12",
+      "number": 12,
+      "type": "yes-no-not-given",
+      "prompt": "The writer believes that a complete map is always more valuable than detailed local surveys.",
+      "answer": "NO",
+      "acceptedAnswers": ["no", "false"],
+      "explanation": "The writer presents both views without endorsing the claim that a complete map is always more valuable; paragraph E notes the opposite argument.",
+      "evidence": "Paragraph E presents the debate without a clear endorsement of either position."
+    }
+  ]
+}

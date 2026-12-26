@@ -1,0 +1,160 @@
+{
+  "id": "cafe-catering",
+  "skill": "listening",
+  "title": "Part 1 — Booking event catering",
+  "level": "easy",
+  "part": 1,
+  "topic": "everyday services",
+  "minutes": 10,
+  "bandTarget": 5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["deposit", "membership", "reference"],
+  "script": [
+    { "speaker": "ASSISTANT", "text": "Good afternoon, Riverside Kitchen. How can I help?", "marker": "0:00" },
+    { "speaker": "CUSTOMER", "text": "Hi, I'd like to order catering for a office party. About thirty people.", "marker": "0:05" },
+    { "speaker": "ASSISTANT", "text": "Of course. Could I take your name and a contact number?", "marker": "0:12" },
+    { "speaker": "CUSTOMER", "text": "It's Claire Dunmore. D-U-N-M-O-R-E. And my number is oh-two-one, five-five-eight, seven-four-three.", "marker": "0:18" },
+    { "speaker": "ASSISTANT", "text": "Thank you. What date is the event?", "marker": "0:32" },
+    { "speaker": "CUSTOMER", "text": "The fourteenth of June. It starts at seven in the evening.", "marker": "0:36" },
+    { "speaker": "ASSISTANT", "text": "We have two packages. The cold buffet is twelve pounds per person, and the hot buffet is sixteen. Both include a dessert.", "marker": "0:44" },
+    { "speaker": "CUSTOMER", "text": "We'd like the hot buffet, please. Can you do a vegetarian option?", "marker": "0:58" },
+    { "speaker": "ASSISTANT", "text": "Yes, we can make a mushroom and spinach pie for up to five guests at no extra charge.", "marker": "1:05" },
+    { "speaker": "CUSTOMER", "text": "Good. What about drinks?", "marker": "1:16" },
+    { "speaker": "ASSISTANT", "text": "Soft drinks are included. If you want wine, it's five pounds per bottle, delivered with the food.", "marker": "1:20" },
+    { "speaker": "CUSTOMER", "text": "We'll take six bottles of white wine, then.", "marker": "1:30" },
+    { "speaker": "ASSISTANT", "text": "Noted. We ask for a deposit of fifty pounds to confirm the booking, and the balance is due on delivery.", "marker": "1:35" },
+    { "speaker": "CUSTOMER", "text": "That's fine. Can you deliver to the community hall on Mill Road?", "marker": "1:46" },
+    { "speaker": "ASSISTANT", "text": "Yes. There is a delivery charge of eight pounds because it's outside the city centre. We can arrive from five o'clock to set up.", "marker": "1:52" },
+    { "speaker": "CUSTOMER", "text": "Perfect. Could you email a confirmation?", "marker": "2:06" },
+    { "speaker": "ASSISTANT", "text": "Certainly. I'll send it this afternoon with the full menu attached.", "marker": "2:10" }
+  ],
+  "questions": [
+    {
+      "id": "cc-q1",
+      "number": 1,
+      "type": "form-completion",
+      "prompt": "Customer surname: ______",
+      "answer": "Dunmore",
+      "acceptedAnswers": ["dunmore"],
+      "wordLimit": 1,
+      "explanation": "The customer spells her surname D-U-N-M-O-R-E.",
+      "evidence": "\"It's Claire Dunmore. D-U-N-M-O-R-E.\""
+    },
+    {
+      "id": "cc-q2",
+      "number": 2,
+      "type": "form-completion",
+      "prompt": "Number of guests: about ______",
+      "answer": "30",
+      "acceptedAnswers": ["30", "thirty"],
+      "wordLimit": 1,
+      "explanation": "She says about thirty people.",
+      "evidence": "\"About thirty people.\""
+    },
+    {
+      "id": "cc-q3",
+      "number": 3,
+      "type": "table-completion",
+      "prompt": "Event date: 14 ______",
+      "answer": "June",
+      "acceptedAnswers": ["june"],
+      "wordLimit": 1,
+      "explanation": "The event is on the fourteenth of June.",
+      "evidence": "\"The fourteenth of June.\""
+    },
+    {
+      "id": "cc-q4",
+      "number": 4,
+      "type": "table-completion",
+      "prompt": "Hot buffet price: £______ per person",
+      "answer": "16",
+      "acceptedAnswers": ["16", "sixteen"],
+      "wordLimit": 1,
+      "explanation": "The hot buffet is sixteen pounds per person.",
+      "evidence": "\"the hot buffet is sixteen\"."
+    },
+    {
+      "id": "cc-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "Which vegetarian dish is offered?",
+      "options": [
+        { "id": "A", "text": "Mushroom and spinach pie" },
+        { "id": "B", "text": "Vegetable lasagne" },
+        { "id": "C", "text": "Chickpea curry" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The assistant offers a mushroom and spinach pie.",
+      "evidence": "\"we can make a mushroom and spinach pie\"."
+    },
+    {
+      "id": "cc-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "How much is each bottle of wine?",
+      "options": [
+        { "id": "A", "text": "Five pounds" },
+        { "id": "B", "text": "Six pounds" },
+        { "id": "C", "text": "Twelve pounds" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Wine is five pounds per bottle.",
+      "evidence": "\"it's five pounds per bottle\"."
+    },
+    {
+      "id": "cc-q7",
+      "number": 7,
+      "type": "note-completion",
+      "prompt": "Deposit: £______",
+      "answer": "50",
+      "acceptedAnswers": ["50", "fifty"],
+      "wordLimit": 1,
+      "explanation": "The deposit is fifty pounds.",
+      "evidence": "\"a deposit of fifty pounds\"."
+    },
+    {
+      "id": "cc-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "Why is there a delivery charge?",
+      "options": [
+        { "id": "A", "text": "The order is very large." },
+        { "id": "B", "text": "The hall is outside the city centre." },
+        { "id": "C", "text": "Delivery is after six o'clock." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The eight-pound charge applies because the venue is outside the city centre.",
+      "evidence": "\"because it's outside the city centre\"."
+    },
+    {
+      "id": "cc-q9",
+      "number": 9,
+      "type": "note-completion",
+      "prompt": "Delivery charge: £______",
+      "answer": "8",
+      "acceptedAnswers": ["8", "eight"],
+      "wordLimit": 1,
+      "explanation": "The delivery charge is eight pounds.",
+      "evidence": "\"a delivery charge of eight pounds\"."
+    },
+    {
+      "id": "cc-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "What will the assistant send this afternoon?",
+      "options": [
+        { "id": "A", "text": "A confirmation email with the menu" },
+        { "id": "B", "text": "A paper invoice by post" },
+        { "id": "C", "text": "A text message with the total" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "She promises a confirmation email with the full menu attached.",
+      "evidence": "\"I'll send it this afternoon with the full menu attached.\""
+    }
+  ]
+}

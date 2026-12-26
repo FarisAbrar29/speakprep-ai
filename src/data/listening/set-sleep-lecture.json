@@ -1,0 +1,157 @@
+{
+  "id": "sleep-lecture",
+  "skill": "listening",
+  "title": "Part 4 — How memory is consolidated in sleep",
+  "level": "hard",
+  "part": 4,
+  "topic": "science",
+  "minutes": 10,
+  "bandTarget": 7,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["consolidate", "retain", "interference"],
+  "script": [
+    { "speaker": "LECTURER", "text": "Today I want to look at why sleep matters for learning, and why 'just revise more' is not a complete strategy.", "marker": "0:00" },
+    { "speaker": "LECTURER", "text": "The standard model has two parts. First, while you are awake, new information is held in a fragile form. Second, during sleep it is replayed and gradually stabilised.", "marker": "0:12" },
+    { "speaker": "LECTURER", "text": "Researchers call this consolidation. It is not a single process; deep sleep appears to strengthen factual memories, while rapid-eye-movement sleep seems more involved in emotional and procedural learning.", "marker": "0:28" },
+    { "speaker": "LECTURER", "text": "One well-known experiment asked participants to learn a list of paired words, then either slept or stayed awake for the same number of hours. The sleep group recalled around twenty per cent more.", "marker": "0:48" },
+    { "speaker": "LECTURER", "text": "Notice that this does not mean sleep replaces study. A group that never learned the list recalled nothing, obviously. Sleep protects what has already been encoded.", "marker": "1:08" },
+    { "speaker": "LECTURER", "text": "There is also a practical warning. Sleep after learning helps, but sleep deprivation before learning is harmful too. Tired students encode less efficiently, so the same revision hour produces less.", "marker": "1:26" },
+    { "speaker": "LECTURER", "text": "What about napping? Short naps of twenty to thirty minutes appear useful, but long naps late in the day can make it harder to fall asleep at night, which cancels the benefit.", "marker": "1:46" },
+    { "speaker": "LECTURER", "text": "A related idea is interference. If you study two similar subjects back to back, the second can blur the first. Spacing them across different days reduces that interference.", "marker": "2:04" },
+    { "speaker": "LECTURER", "text": "So the advice is fairly ordinary: study in shorter blocks, leave gaps, and protect your sleep. The difficult part is not knowing this; it is doing it during exam weeks.", "marker": "2:22" },
+    { "speaker": "LECTURER", "text": "Next week we will look at how these findings are applied in school timetables, and I will post the reading list on Friday.", "marker": "2:40" }
+  ],
+  "questions": [
+    {
+      "id": "sl-q1",
+      "number": 1,
+      "type": "sentence-completion",
+      "prompt": "While awake, new information is held in a ______ form.",
+      "answer": "fragile",
+      "acceptedAnswers": ["fragile"],
+      "wordLimit": 1,
+      "explanation": "The lecture describes memories as fragile before sleep stabilises them.",
+      "evidence": "\"new information is held in a fragile form\"."
+    },
+    {
+      "id": "sl-q2",
+      "number": 2,
+      "type": "sentence-completion",
+      "prompt": "The process of stabilising memories during sleep is called ______.",
+      "answer": "consolidation",
+      "acceptedAnswers": ["consolidation"],
+      "wordLimit": 1,
+      "explanation": "The lecturer names the process consolidation.",
+      "evidence": "\"Researchers call this consolidation.\""
+    },
+    {
+      "id": "sl-q3",
+      "number": 3,
+      "type": "multiple-choice-single",
+      "prompt": "Which type of sleep is linked to factual memories?",
+      "options": [
+        { "id": "A", "text": "Deep sleep" },
+        { "id": "B", "text": "Rapid-eye-movement sleep" },
+        { "id": "C", "text": "Light sleep in the early evening" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Deep sleep strengthens factual memories; REM is linked to emotional and procedural learning.",
+      "evidence": "\"deep sleep appears to strengthen factual memories\"."
+    },
+    {
+      "id": "sl-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "In the paired-words experiment, how much more did the sleep group recall?",
+      "options": [
+        { "id": "A", "text": "About ten per cent" },
+        { "id": "B", "text": "About twenty per cent" },
+        { "id": "C", "text": "About fifty per cent" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The figure given is around twenty per cent.",
+      "evidence": "\"The sleep group recalled around twenty per cent more.\""
+    },
+    {
+      "id": "sl-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "What point does the lecturer make about sleep and study?",
+      "options": [
+        { "id": "A", "text": "Sleep can replace some revision." },
+        { "id": "B", "text": "Sleep protects what has already been learned." },
+        { "id": "C", "text": "Sleep only helps before an exam." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Sleep does not create memories from nothing; it stabilises encoded material.",
+      "evidence": "\"Sleep protects what has already been encoded.\""
+    },
+    {
+      "id": "sl-q6",
+      "number": 6,
+      "type": "sentence-completion",
+      "prompt": "Tired students encode less ______.",
+      "answer": "efficiently",
+      "acceptedAnswers": ["efficiently"],
+      "wordLimit": 1,
+      "explanation": "Sleep deprivation reduces encoding efficiency.",
+      "evidence": "\"Tired students encode less efficiently\"."
+    },
+    {
+      "id": "sl-q7",
+      "number": 7,
+      "type": "note-completion",
+      "prompt": "Useful nap length: ______ to thirty minutes",
+      "answer": "20",
+      "acceptedAnswers": ["20", "twenty"],
+      "wordLimit": 1,
+      "explanation": "The lecturer mentions naps of twenty to thirty minutes.",
+      "evidence": "\"Short naps of twenty to thirty minutes appear useful\"."
+    },
+    {
+      "id": "sl-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "Why can long late naps be unhelpful?",
+      "options": [
+        { "id": "A", "text": "They reduce total study time." },
+        { "id": "B", "text": "They make it harder to fall asleep at night." },
+        { "id": "C", "text": "They weaken procedural learning." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Late long naps delay night sleep, cancelling the benefit.",
+      "evidence": "\"long naps late in the day can make it harder to fall asleep at night\"."
+    },
+    {
+      "id": "sl-q9",
+      "number": 9,
+      "type": "sentence-completion",
+      "prompt": "Studying two similar subjects back to back can cause ______.",
+      "answer": "interference",
+      "acceptedAnswers": ["interference"],
+      "wordLimit": 1,
+      "explanation": "The second subject can blur the first — that is interference.",
+      "evidence": "\"A related idea is interference.\""
+    },
+    {
+      "id": "sl-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "What will the next lecture cover?",
+      "options": [
+        { "id": "A", "text": "How schools apply these findings" },
+        { "id": "B", "text": "Brain imaging techniques" },
+        { "id": "C", "text": "The history of sleep research" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "He promises the application of these findings in school timetables.",
+      "evidence": "\"how these findings are applied in school timetables\"."
+    }
+  ]
+}

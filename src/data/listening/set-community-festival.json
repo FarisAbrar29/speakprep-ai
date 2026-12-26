@@ -1,0 +1,165 @@
+{
+  "id": "community-festival",
+  "skill": "listening",
+  "title": "Part 2 — Community festival",
+  "level": "medium",
+  "part": 2,
+  "topic": "local events",
+  "minutes": 10,
+  "bandTarget": 6,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["volunteer", "venue", "stall", "workshop"],
+  "script": [
+    { "speaker": "GUIDE", "text": "Welcome, everyone, to the Riverside Community Festival. My name is Priya, and I'm the event coordinator. I'd like to tell you about the programme and a few practical points before you explore.", "marker": "0:00" },
+    { "speaker": "GUIDE", "text": "The festival started twenty years ago as a small street fair with just five stalls. Today there are more than sixty, spread across three areas: the Market Square, the Old Station Yard and the riverside meadow.", "marker": "0:20" },
+    { "speaker": "GUIDE", "text": "The main stage is in the Market Square, and all concerts there are free. The craft workshops, however, are ticketed — they cost three pounds each, and you can sign up at the information tent.", "marker": "0:42" },
+    { "speaker": "GUIDE", "text": "A word about transport. The car park behind the leisure centre has been closed for resurfacing, so please use the park-and-ride service from the university, which runs every fifteen minutes until midnight.", "marker": "1:05" },
+    { "speaker": "GUIDE", "text": "Toilets are located beside the Old Station Yard entrance, and there is a fully accessible toilet next to the information tent. First-aid volunteers are in the bright green jackets — the medical post is in the meadow, near the bridge.", "marker": "1:25" },
+    { "speaker": "GUIDE", "text": "Now, the food. For the first time this year, all food stalls are cashless. You can pay by card or by phone, and there is a help desk if you have any difficulty. The bakery stand usually sells out by early afternoon, so go early if you want the famous cinnamon rolls.", "marker": "1:48" },
+    { "speaker": "GUIDE", "text": "Children's activities finish at five, but the lantern parade begins at half past seven at the meadow, ending with fireworks over the river at nine. Please leave dogs at home during the parade; the noise can distress them.", "marker": "2:12" },
+    { "speaker": "GUIDE", "text": "Finally, if you enjoy the festival, consider volunteering next year. Volunteers receive a free meal and a festival T-shirt, and training takes place in April. Sign-up sheets are at every exit.", "marker": "2:35" }
+  ],
+  "questions": [
+    {
+      "id": "cf-q1",
+      "number": 1,
+      "type": "multiple-choice-single",
+      "prompt": "How many stalls does the festival have this year?",
+      "options": [
+        { "id": "A", "text": "Five" },
+        { "id": "B", "text": "Twenty" },
+        { "id": "C", "text": "More than sixty" }
+      ],
+      "answer": "C",
+      "acceptedAnswers": ["C"],
+      "explanation": "The coordinator says there are more than sixty stalls.",
+      "evidence": "\"Today there are more than sixty.\""
+    },
+    {
+      "id": "cf-q2",
+      "number": 2,
+      "type": "multiple-choice-single",
+      "prompt": "Where is the main stage?",
+      "options": [
+        { "id": "A", "text": "Market Square" },
+        { "id": "B", "text": "Old Station Yard" },
+        { "id": "C", "text": "Riverside meadow" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The main stage is in the Market Square and concerts there are free.",
+      "evidence": "\"The main stage is in the Market Square.\""
+    },
+    {
+      "id": "cf-q3",
+      "number": 3,
+      "type": "multiple-choice-single",
+      "prompt": "How much do the craft workshops cost?",
+      "options": [
+        { "id": "A", "text": "Nothing" },
+        { "id": "B", "text": "Three pounds each" },
+        { "id": "C", "text": "Fifteen pounds each" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Craft workshops cost three pounds each.",
+      "evidence": "\"they cost three pounds each\"."
+    },
+    {
+      "id": "cf-q4",
+      "number": 4,
+      "type": "sentence-completion",
+      "prompt": "The leisure centre car park is closed, so visitors should use the park-and-ride from the ______.",
+      "answer": "university",
+      "acceptedAnswers": ["university"],
+      "wordLimit": 1,
+      "explanation": "The park-and-ride runs from the university.",
+      "evidence": "\"use the park-and-ride service from the university\"."
+    },
+    {
+      "id": "cf-q5",
+      "number": 5,
+      "type": "sentence-completion",
+      "prompt": "The park-and-ride service runs every ______ minutes until midnight.",
+      "answer": "15",
+      "acceptedAnswers": ["15", "fifteen"],
+      "wordLimit": 1,
+      "explanation": "It runs every fifteen minutes until midnight.",
+      "evidence": "\"which runs every fifteen minutes until midnight\"."
+    },
+    {
+      "id": "cf-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "What colour jackets do the first-aid volunteers wear?",
+      "options": [
+        { "id": "A", "text": "Bright green" },
+        { "id": "B", "text": "Orange" },
+        { "id": "C", "text": "Blue" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "First-aid volunteers wear bright green jackets.",
+      "evidence": "\"First-aid volunteers are in the bright green jackets.\""
+    },
+    {
+      "id": "cf-q7",
+      "number": 7,
+      "type": "multiple-choice-single",
+      "prompt": "What is new about the food stalls this year?",
+      "options": [
+        { "id": "A", "text": "They are all cashless." },
+        { "id": "B", "text": "They are all vegetarian." },
+        { "id": "C", "text": "They close at five." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "For the first time, all food stalls are cashless.",
+      "evidence": "\"all food stalls are cashless\"."
+    },
+    {
+      "id": "cf-q8",
+      "number": 8,
+      "type": "note-completion",
+      "prompt": "The lantern parade begins at ______ in the meadow.",
+      "answer": "half past seven",
+      "acceptedAnswers": ["7:30", "7.30"],
+      "wordLimit": 3,
+      "explanation": "The parade starts at half past seven.",
+      "evidence": "\"the lantern parade begins at half past seven at the meadow\"."
+    },
+    {
+      "id": "cf-q9",
+      "number": 9,
+      "type": "multiple-choice-single",
+      "prompt": "Why are dogs not welcome at the parade?",
+      "options": [
+        { "id": "A", "text": "They may distress people with allergies." },
+        { "id": "B", "text": "The fireworks noise can distress them." },
+        { "id": "C", "text": "There is no space in the meadow." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The guide says the noise can distress dogs.",
+      "evidence": "\"the noise can distress them\"."
+    },
+    {
+      "id": "cf-q10",
+      "number": 10,
+      "type": "multiple-choice-multiple",
+      "prompt": "What do volunteers receive? Choose TWO answers.",
+      "options": [
+        { "id": "A", "text": "A free meal" },
+        { "id": "B", "text": "Free concert tickets" },
+        { "id": "C", "text": "A festival T-shirt" },
+        { "id": "D", "text": "A cash bonus" },
+        { "id": "E", "text": "A season pass" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Volunteers receive a free meal and a festival T-shirt.",
+      "evidence": "\"Volunteers receive a free meal and a festival T-shirt.\""
+    }
+  ]
+}

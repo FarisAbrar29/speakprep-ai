@@ -1,0 +1,160 @@
+{
+  "id": "library-membership",
+  "skill": "listening",
+  "title": "Part 1 — Library membership",
+  "level": "easy",
+  "part": 1,
+  "topic": "everyday services",
+  "minutes": 10,
+  "bandTarget": 5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["membership", "deposit", "reference", "renew"],
+  "script": [
+    { "speaker": "RECEPTIONIST", "text": "Good morning, City Library. How can I help you?", "marker": "0:00" },
+    { "speaker": "CALLER", "text": "Hello, I'd like to join the library. My name is Daniel Whitmore.", "marker": "0:06" },
+    { "speaker": "RECEPTIONIST", "text": "Certainly. Could you spell your surname for me, please?", "marker": "0:14" },
+    { "speaker": "CALLER", "text": "Yes, it's W-H-I-T-M-O-R-E. Whitmore.", "marker": "0:20" },
+    { "speaker": "RECEPTIONIST", "text": "Thank you. And what's your address?", "marker": "0:28" },
+    { "speaker": "CALLER", "text": "It's 42 Ashford Road. That's A-S-H-F-O-R-D.", "marker": "0:34" },
+    { "speaker": "RECEPTIONIST", "text": "And a phone number?", "marker": "0:42" },
+    { "speaker": "CALLER", "text": "My mobile is oh-seven-double-seven, four-one-nine, two-six-eight.", "marker": "0:46" },
+    { "speaker": "RECEPTIONIST", "text": "Now, membership is free for local residents, but there's a refundable deposit of five pounds if you want to borrow DVDs.", "marker": "0:58" },
+    { "speaker": "CALLER", "text": "Just books for now, I think. How many items can I borrow at once?", "marker": "1:10" },
+    { "speaker": "RECEPTIONIST", "text": "Up to twelve items, and you can keep them for three weeks. If you need longer, you can renew twice online.", "marker": "1:18" },
+    { "speaker": "CALLER", "text": "Good. And is there a quiet study area?", "marker": "1:32" },
+    { "speaker": "RECEPTIONIST", "text": "Yes, on the second floor. There's also a group study room you can book for up to two hours at a time.", "marker": "1:38" },
+    { "speaker": "CALLER", "text": "Perfect. When does the library close on weekdays?", "marker": "1:52" },
+    { "speaker": "RECEPTIONIST", "text": "We close at eight on Mondays and Wednesdays, but at six on Tuesdays, Thursdays and Fridays. On Saturdays we're open from nine to five.", "marker": "1:58" },
+    { "speaker": "CALLER", "text": "And Sundays?", "marker": "2:14" },
+    { "speaker": "RECEPTIONIST", "text": "We're closed on Sundays, though the return box outside is always available.", "marker": "2:17" }
+  ],
+  "questions": [
+    {
+      "id": "lib-q1",
+      "number": 1,
+      "type": "form-completion",
+      "prompt": "Surname: ______",
+      "answer": "Whitmore",
+      "acceptedAnswers": ["whitmore"],
+      "wordLimit": 1,
+      "explanation": "The caller spells his surname: W-H-I-T-M-O-R-E.",
+      "evidence": "\"It's W-H-I-T-M-O-R-E. Whitmore.\""
+    },
+    {
+      "id": "lib-q2",
+      "number": 2,
+      "type": "form-completion",
+      "prompt": "Address: 42 ______ Road",
+      "answer": "Ashford",
+      "acceptedAnswers": ["ashford"],
+      "wordLimit": 1,
+      "explanation": "The caller gives his address as 42 Ashford Road.",
+      "evidence": "\"It's 42 Ashford Road.\""
+    },
+    {
+      "id": "lib-q3",
+      "number": 3,
+      "type": "form-completion",
+      "prompt": "Mobile number: 077 ______ 268",
+      "answer": "419",
+      "acceptedAnswers": ["419"],
+      "wordLimit": 1,
+      "explanation": "The number given is 077 419 268.",
+      "evidence": "\"oh-seven-double-seven, four-one-nine, two-six-eight\"."
+    },
+    {
+      "id": "lib-q4",
+      "number": 4,
+      "type": "table-completion",
+      "prompt": "Maximum number of items: ______",
+      "answer": "12",
+      "acceptedAnswers": ["12", "twelve"],
+      "wordLimit": 1,
+      "explanation": "Members can borrow up to twelve items at once.",
+      "evidence": "\"Up to twelve items.\""
+    },
+    {
+      "id": "lib-q5",
+      "number": 5,
+      "type": "table-completion",
+      "prompt": "Loan period: ______ weeks",
+      "answer": "3",
+      "acceptedAnswers": ["3", "three"],
+      "wordLimit": 1,
+      "explanation": "Items can be kept for three weeks.",
+      "evidence": "\"you can keep them for three weeks\"."
+    },
+    {
+      "id": "lib-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "How many times can a loan be renewed online?",
+      "options": [
+        { "id": "A", "text": "Once" },
+        { "id": "B", "text": "Twice" },
+        { "id": "C", "text": "Three times" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The receptionist says members can renew twice online.",
+      "evidence": "\"you can renew twice online\"."
+    },
+    {
+      "id": "lib-q7",
+      "number": 7,
+      "type": "multiple-choice-single",
+      "prompt": "Where is the quiet study area?",
+      "options": [
+        { "id": "A", "text": "Ground floor" },
+        { "id": "B", "text": "First floor" },
+        { "id": "C", "text": "Second floor" }
+      ],
+      "answer": "C",
+      "acceptedAnswers": ["C"],
+      "explanation": "The quiet study area is on the second floor.",
+      "evidence": "\"Yes, on the second floor.\""
+    },
+    {
+      "id": "lib-q8",
+      "number": 8,
+      "type": "note-completion",
+      "prompt": "A group study room can be booked for up to ______ hours at a time.",
+      "answer": "2",
+      "acceptedAnswers": ["2", "two"],
+      "wordLimit": 1,
+      "explanation": "The group study room can be booked for up to two hours.",
+      "evidence": "\"up to two hours at a time\"."
+    },
+    {
+      "id": "lib-q9",
+      "number": 9,
+      "type": "multiple-choice-single",
+      "prompt": "What time does the library close on Mondays?",
+      "options": [
+        { "id": "A", "text": "Six o'clock" },
+        { "id": "B", "text": "Eight o'clock" },
+        { "id": "C", "text": "Five o'clock" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The library closes at eight on Mondays and Wednesdays.",
+      "evidence": "\"We close at eight on Mondays and Wednesdays.\""
+    },
+    {
+      "id": "lib-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "What is true about Sundays?",
+      "options": [
+        { "id": "A", "text": "The library is closed but the return box is available." },
+        { "id": "B", "text": "The library is open from nine to five." },
+        { "id": "C", "text": "The library opens only in the morning." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The library is closed on Sundays, though the outside return box is always available.",
+      "evidence": "\"We're closed on Sundays, though the return box outside is always available.\""
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "language-revival",
+  "skill": "reading",
+  "title": "Passage 7 — Reviving small languages",
+  "level": "hard",
+  "topic": "linguistics",
+  "minutes": 20,
+  "bandTarget": 7,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["sustainable", "empathy", "significant", "responsibility"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "Linguists estimate that between half and ninety per cent of the world's seven thousand languages could cease to be spoken as community languages by the end of this century, depending on how rapidly speakers shift to dominant languages. The usual mechanism is not sudden prohibition but gradual displacement: a generation grows up bilingual, uses the ancestral language only with older relatives, and raises its own children in the majority tongue. Within three generations a language that was perfectly healthy can be reduced to a handful of elderly speakers."
+    },
+    {
+      "label": "B",
+      "text": "Attempts to reverse this process have a mixed record. Hebrew is the most frequently cited success: a language largely confined to liturgy and scholarship in the nineteenth century became the everyday speech of millions within a hundred years. Welsh has stabilised after decades of decline, helped by legal status, bilingual schooling and a dedicated television channel. By contrast, dozens of revitalisation projects have faded after a few years of enthusiastic funding, leaving dictionaries and teaching materials but no new speakers."
+    },
+    {
+      "label": "C",
+      "text": "Researchers who compare successful and unsuccessful cases identify several recurring conditions. The first is intergenerational transmission: a language survives only if children use it in ordinary situations, not merely in classrooms. The second is a domain in which the language is the natural choice — a market, a church, a fishing fleet, a radio station. Where a language is used only for ceremonial greetings, learners rarely reach fluency. The third condition is prestige. If speakers are embarrassed by their language, or if it is associated with poverty and backwardness, programmes struggle; if it is associated with land rights, religious identity or a admired cultural tradition, they fare better."
+    },
+    {
+      "label": "D",
+      "text": "Technology cuts both ways. Recording equipment and online archives have made it possible to document endangered languages far more thoroughly than previous generations could, and remote learners can now join lessons that would once have required a long journey. At the same time, the same devices deliver entertainment in majority languages to remote communities, accelerating the shift that documentation is trying to record. Some communities have therefore made a deliberate decision to restrict the hours in which outside broadcasts are watched, not out of hostility to technology but to protect time in which the ancestral language is spoken."
+    },
+    {
+      "label": "E",
+      "text": "It would be dishonest to present revival as straightforward. Even well-funded programmes can take decades, and the outcome may be a language that is spoken competently by thousands but no longer used for every purpose it once served. Critics argue that money spent on revival would be better used on schooling in the majority language, which offers clearer economic returns. This argument is not frivolous, but it assumes that linguistic and economic value can be compared on a single scale. For many communities the question is not which language is more useful but whether a distinctive way of describing the world will continue to exist."
+    }
+  ],
+  "questions": [
+    {
+      "id": "lr-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "Languages usually disappear because governments ban them.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph A says the usual mechanism is gradual displacement, not sudden prohibition.",
+      "evidence": "Paragraph A: \"The usual mechanism is not sudden prohibition but gradual displacement\"."
+    },
+    {
+      "id": "lr-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "In the nineteenth century Hebrew was largely limited to liturgy and scholarship.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph B states that Hebrew was largely confined to liturgy and scholarship in the nineteenth century.",
+      "evidence": "Paragraph B: \"a language largely confined to liturgy and scholarship in the nineteenth century\"."
+    },
+    {
+      "id": "lr-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Welsh has continued to decline at the same rate as before.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B says Welsh has stabilised after decades of decline.",
+      "evidence": "Paragraph B: \"Welsh has stabilised after decades of decline\"."
+    },
+    {
+      "id": "lr-q4",
+      "number": 4,
+      "type": "true-false-not-given",
+      "prompt": "All revitalisation projects in the last fifty years have succeeded.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage reports mixed results and describes projects that faded, but makes no claim about every project.",
+      "evidence": "Paragraph B: \"Attempts to reverse this process have a mixed record\".",
+      "notGivenNote": "No universal claim about all projects is made."
+    },
+    {
+      "id": "lr-q5",
+      "number": 5,
+      "type": "yes-no-not-given",
+      "prompt": "The writer accepts that spending on revival could be criticised as economically inefficient.",
+      "answer": "YES",
+      "acceptedAnswers": ["yes"],
+      "explanation": "Paragraph E acknowledges the argument is not frivolous and responds to it.",
+      "evidence": "Paragraph E: \"This argument is not frivolous\"."
+    },
+    {
+      "id": "lr-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains why a language used only for ceremonial greetings rarely produces fluent speakers?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "C",
+      "acceptedAnswers": ["C"],
+      "explanation": "Paragraph C discusses the need for a domain in which the language is the natural choice.",
+      "evidence": "Paragraph C: \"Where a language is used only for ceremonial greetings, learners rarely reach fluency\"."
+    },
+    {
+      "id": "lr-q7",
+      "number": 7,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph D?",
+      "matchingOptions": [
+        "Technology as both help and hindrance",
+        "The economics of majority-language schooling",
+        "How Hebrew was revived",
+        "Why dictionaries are useless"
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph D presents documentation benefits alongside accelerating language shift.",
+      "evidence": "Paragraph D as a whole."
+    },
+    {
+      "id": "lr-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "According to paragraph C, which condition is most important for survival?",
+      "options": [
+        { "id": "A", "text": "Government funding" },
+        { "id": "B", "text": "Children using the language in ordinary situations" },
+        { "id": "C", "text": "A written grammar" },
+        { "id": "D", "text": "A national television channel" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph C puts intergenerational transmission first: children must use the language in ordinary situations.",
+      "evidence": "Paragraph C: \"a language survives only if children use it in ordinary situations, not merely in classrooms\"."
+    },
+    {
+      "id": "lr-q9",
+      "number": 9,
+      "type": "multiple-choice-single",
+      "prompt": "What do the critics mentioned in paragraph E argue?",
+      "options": [
+        { "id": "A", "text": "Revival programmes always succeed." },
+        { "id": "B", "text": "Money would be better spent on majority-language schooling." },
+        { "id": "C", "text": "Languages should never be recorded." },
+        { "id": "D", "text": "Technology has solved language loss." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph E reports critics' view that funds would be better used on schooling in the majority language.",
+      "evidence": "Paragraph E: \"money spent on revival would be better used on schooling in the majority language\"."
+    },
+    {
+      "id": "lr-q10",
+      "number": 10,
+      "type": "sentence-completion",
+      "prompt": "Some communities restrict the hours in which outside broadcasts are watched in order to protect time for the ______ language.",
+      "answer": "ancestral",
+      "acceptedAnswers": ["ancestral"],
+      "wordLimit": 1,
+      "explanation": "Paragraph D says the aim is to protect time in which the ancestral language is spoken.",
+      "evidence": "Paragraph D: \"to protect time in which the ancestral language is spoken\"."
+    },
+    {
+      "id": "lr-q11",
+      "number": 11,
+      "type": "short-answer",
+      "prompt": "What kind of status has helped Welsh, alongside bilingual schooling and a television channel?",
+      "answer": "legal status",
+      "acceptedAnswers": ["legal status", "legal"],
+      "wordLimit": 2,
+      "explanation": "Paragraph B lists legal status among the supports for Welsh.",
+      "evidence": "Paragraph B: \"helped by legal status, bilingual schooling and a dedicated television channel\"."
+    },
+    {
+      "id": "lr-q12",
+      "number": 12,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO conditions for language survival are listed in paragraph C?",
+      "options": [
+        { "id": "A", "text": "Intergenerational transmission" },
+        { "id": "B", "text": "A costly museum" },
+        { "id": "C", "text": "A domain where the language is the natural choice" },
+        { "id": "D", "text": "A large diaspora" },
+        { "id": "E", "text": "A standardised spelling system" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph C names intergenerational transmission, a natural domain and prestige.",
+      "evidence": "Paragraph C: \"The first is intergenerational transmission ... The second is a domain in which the language is the natural choice\"."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "traffic-science",
+  "skill": "reading",
+  "title": "Passage 8 — Why traffic jams happen",
+  "level": "hard",
+  "topic": "science",
+  "minutes": 20,
+  "bandTarget": 7.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["infrastructure", "methodology", "significant", "resolution"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "Ask drivers why a motorway came to a halt and most will blame an accident, roadworks or bad weather. Traffic engineers know that many jams have no external cause at all. If vehicles are close together and one driver brakes briefly, the car behind must brake slightly harder, and the one behind that harder still. The disturbance travels backwards through the queue as a wave, even though every vehicle is moving forward. Researchers call this a phantom jam, and it can persist for several kilometres with nothing at the front to explain it."
+    },
+    {
+      "label": "B",
+      "text": "The mathematics of traffic flow took shape in the 1950s, when engineers noticed that the relationship between speed, density and flow resembles fluid dynamics. At low density, adding vehicles increases flow. Beyond a critical density, however, the trend reverses: more cars reduce total throughput, because drivers must leave larger gaps and brake more often. This explains the counter-intuitive finding that widening a road sometimes fails to reduce congestion, and that closing a central street for a day can improve traffic on surrounding roads."
+    },
+    {
+      "label": "C",
+      "text": "Models of congestion have practical uses. Signals can be coordinated so that platoons of vehicles arrive at successive junctions while the light is green, a technique known as green-wave timing. Ramp meters release vehicles onto a motorway at controlled intervals, preventing the sudden surges that trigger a breakdown in flow. Variable speed limits smooth traffic upstream of a bottleneck by reducing the speed difference between lanes. In each case the aim is not to move individual cars faster but to keep the system below the critical density at which flow collapses."
+    },
+    {
+      "label": "D",
+      "text": "Automated vehicles raise the possibility of eliminating phantom jams, because software can maintain shorter and more consistent gaps than human drivers manage and can react to braking in milliseconds. Early trials on closed tracks are promising, with platoons of automated cars sustaining higher densities without forming waves. Public-road trials are more complicated, however. A single human driver who brakes sharply can still disturb a platoon of automated vehicles, and the protocols by which vehicles negotiate priority in ambiguous situations, such as a cyclist swerving or a pedestrian stepping out, are still being written."
+    },
+    {
+      "label": "E",
+      "text": "For city planners, the deeper lesson concerns demand. Building extra capacity tends to attract journeys that were previously made by other means or at other times, a phenomenon known as induced demand. Because that extra traffic eventually consumes the new capacity, congestion returns to roughly its previous level, though often on a wider road. Pricing mechanisms attack the problem more directly by charging for road space when it is scarce. Schemes in London, Stockholm and Singapore have reduced traffic volumes measurably, although they remain politically difficult because the costs are obvious and immediate while the benefits are diffuse and delayed."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ts-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "A phantom jam can last for several kilometres even though nothing at the front explains it.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A says it can persist for several kilometres with nothing at the front to explain it.",
+      "evidence": "Paragraph A: \"it can persist for several kilometres with nothing at the front to explain it\"."
+    },
+    {
+      "id": "ts-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Beyond a critical density, adding more cars reduces total throughput.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph B states that more cars reduce total throughput beyond the critical density.",
+      "evidence": "Paragraph B: \"more cars reduce total throughput\"."
+    },
+    {
+      "id": "ts-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Widening a road always reduces congestion.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B describes the counter-intuitive finding that widening sometimes fails.",
+      "evidence": "Paragraph B: \"widening a road sometimes fails to reduce congestion\"."
+    },
+    {
+      "id": "ts-q4",
+      "number": 4,
+      "type": "true-false-not-given",
+      "prompt": "Drivers rarely blame external causes for stopped traffic.",
+      "answer": "NOT GIVEN",
+      "acceptedAnswers": ["not given", "ng"],
+      "explanation": "The passage says most drivers blame external causes; it does not say they rarely do so.",
+      "evidence": "Paragraph A: \"most will blame an accident, roadworks or bad weather\".",
+      "notGivenNote": "The frequency of drivers' explanations is not discussed beyond that claim."
+    },
+    {
+      "id": "ts-q5",
+      "number": 5,
+      "type": "yes-no-not-given",
+      "prompt": "Pricing schemes remain politically difficult because the costs are felt sooner than the benefits.",
+      "answer": "YES",
+      "acceptedAnswers": ["yes"],
+      "explanation": "Paragraph E says the costs are obvious and immediate while benefits are diffuse and delayed.",
+      "evidence": "Paragraph E: \"the costs are obvious and immediate while the benefits are diffuse and delayed\"."
+    },
+    {
+      "id": "ts-q6",
+      "number": 6,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph C?",
+      "matchingOptions": [
+        "Tools that keep flow below the tipping point",
+        "How to build wider motorways",
+        "The history of traffic signals",
+        "Why pedestrians cause congestion"
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph C describes signal coordination, ramp meters and variable limits as ways to stay below critical density.",
+      "evidence": "Paragraph C: \"keep the system below the critical density at which flow collapses\"."
+    },
+    {
+      "id": "ts-q7",
+      "number": 7,
+      "type": "multiple-choice-single",
+      "prompt": "What is the main aim of the measures described in paragraph C?",
+      "options": [
+        { "id": "A", "text": "To make every individual car travel faster" },
+        { "id": "B", "text": "To keep the system below the density at which flow collapses" },
+        { "id": "C", "text": "To encourage more people to drive" },
+        { "id": "D", "text": "To replace traffic lights with signs" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph C states the aim is to keep the system below the critical density.",
+      "evidence": "Paragraph C: \"not to move individual cars faster but to keep the system below the critical density\"."
+    },
+    {
+      "id": "ts-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "Why are public-road trials of automated vehicles complicated, according to paragraph D?",
+      "options": [
+        { "id": "A", "text": "The vehicles are too slow." },
+        { "id": "B", "text": "A single human driver can disturb a platoon, and priority protocols are unfinished." },
+        { "id": "C", "text": "There are no computers available." },
+        { "id": "D", "text": "They use too much fuel." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph D gives both reasons: a human driver can disturb a platoon, and negotiation protocols are still being written.",
+      "evidence": "Paragraph D: \"A single human driver who brakes sharply can still disturb a platoon ... protocols ... are still being written\"."
+    },
+    {
+      "id": "ts-q9",
+      "number": 9,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains induced demand?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "E",
+      "acceptedAnswers": ["E"],
+      "explanation": "Paragraph E defines induced demand and explains its consequences.",
+      "evidence": "Paragraph E: \"a phenomenon known as induced demand\"."
+    },
+    {
+      "id": "ts-q10",
+      "number": 10,
+      "type": "sentence-completion",
+      "prompt": "Green-wave timing coordinates signals so that platoons of vehicles arrive while the light is ______.",
+      "answer": "green",
+      "acceptedAnswers": ["green"],
+      "wordLimit": 1,
+      "explanation": "Paragraph C says vehicles arrive at successive junctions while the light is green.",
+      "evidence": "Paragraph C: \"arrive at successive junctions while the light is green\"."
+    },
+    {
+      "id": "ts-q11",
+      "number": 11,
+      "type": "short-answer",
+      "prompt": "What do traffic engineers call a jam that has no external cause?",
+      "answer": "phantom jam",
+      "acceptedAnswers": ["phantom jam", "a phantom jam"],
+      "wordLimit": 3,
+      "explanation": "Paragraph A names it a phantom jam.",
+      "evidence": "Paragraph A: \"Researchers call this a phantom jam\"."
+    },
+    {
+      "id": "ts-q12",
+      "number": 12,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO cities are mentioned as having reduced traffic volumes with pricing?",
+      "options": [
+        { "id": "A", "text": "London" },
+        { "id": "B", "text": "Tokyo" },
+        { "id": "C", "text": "Stockholm" },
+        { "id": "D", "text": "Berlin" },
+        { "id": "E", "text": "Toronto" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph E names London, Stockholm and Singapore; the question asks for two.",
+      "evidence": "Paragraph E: \"Schemes in London, Stockholm and Singapore have reduced traffic volumes measurably\"."
+    }
+  ]
+}

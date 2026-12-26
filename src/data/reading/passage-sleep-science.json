@@ -1,0 +1,164 @@
+{
+  "id": "sleep-science",
+  "skill": "reading",
+  "title": "Passage 2 — The science of sleep",
+  "level": "easy",
+  "topic": "health",
+  "minutes": 20,
+  "bandTarget": 5.5,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["consolidation", "metabolic", "cognitive", "circadian", "restorative"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "Sleep is a fundamental biological process that occupies roughly one third of human life, yet scientific understanding of it has changed dramatically in recent decades. During sleep the brain moves through distinct stages, usually divided into rapid eye movement (REM) sleep and non-REM sleep. Non-REM sleep itself contains three stages, the third of which is deep sleep, characterised by slow, high-amplitude brain waves. A complete cycle through these stages normally lasts about ninety minutes, and a full night includes four to six such cycles. The proportion of deep sleep is greater in the early part of the night, while REM periods become longer towards morning."
+    },
+    {
+      "label": "B",
+      "text": "Research has shown that sleep supports memory consolidation, the clearance of metabolic waste and the regulation of appetite and blood sugar. During deep sleep, the glymphatic system becomes particularly active, flushing out waste products that build up in the brain during waking hours. This cleaning process is one reason why a poor night's sleep can leave people feeling mentally foggy. Sleep also influences the immune system: people who consistently sleep less than six hours are more likely to catch common infections and take longer to recover."
+    },
+    {
+      "label": "C",
+      "text": "Disruption to sleep architecture, whether caused by disorders such as apnoea or by lifestyle factors such as late-night screen use, has been linked to a higher risk of cognitive decline, mood disorders and chronic conditions including diabetes and cardiovascular disease. Shift workers are especially vulnerable because their schedules conflict with the body's internal clock. Even short-term changes, such as a few nights of restricted sleep, can impair attention and decision-making, which matters in occupations where mistakes are costly."
+    },
+    {
+      "label": "D",
+      "text": "The amount of sleep people need varies with age. Newborns may sleep fourteen to seventeen hours a day, while most adults function best with seven to nine. Older adults often experience shorter and more fragmented sleep, partly because of changes in circadian rhythms. Rather than aiming for an exact number, specialists tend to recommend a consistent routine: going to bed and waking at similar times, limiting caffeine in the afternoon and keeping the bedroom dark and cool."
+    },
+    {
+      "label": "E",
+      "text": "There is no single solution for poor sleep, and commercial products that promise perfect rest should be treated with caution. Behavioural approaches, including cognitive behavioural therapy for insomnia, have the strongest evidence base and are recommended ahead of medication in many clinical guidelines. For most people, small and sustainable adjustments are more effective than dramatic changes attempted for a week and then abandoned. The central message from sleep science is simple: sleep is not wasted time but an active process on which physical and mental health depend."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ss-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "A complete sleep cycle usually lasts around ninety minutes.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A states that a complete cycle normally lasts about ninety minutes.",
+      "evidence": "Paragraph A: \"A complete cycle through these stages normally lasts about ninety minutes\"."
+    },
+    {
+      "id": "ss-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "Deep sleep is more common in the second half of the night.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph A says the proportion of deep sleep is greater in the early part of the night.",
+      "evidence": "Paragraph A: \"The proportion of deep sleep is greater in the early part of the night\"."
+    },
+    {
+      "id": "ss-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Cognitive behavioural therapy for insomnia is recommended ahead of medication in many clinical guidelines.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph E says behavioural approaches are recommended ahead of medication in many guidelines.",
+      "evidence": "Paragraph E: \"recommended ahead of medication in many clinical guidelines\"."
+    },
+    {
+      "id": "ss-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "What does the glymphatic system do during deep sleep?",
+      "options": [
+        { "id": "A", "text": "It stores new memories." },
+        { "id": "B", "text": "It removes waste products from the brain." },
+        { "id": "C", "text": "It controls body temperature." },
+        { "id": "D", "text": "It produces melatonin." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph B says the glymphatic system flushes out waste products that build up during waking hours.",
+      "evidence": "Paragraph B: \"flushing out waste products that build up in the brain during waking hours\"."
+    },
+    {
+      "id": "ss-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "Why are shift workers particularly at risk according to paragraph C?",
+      "options": [
+        { "id": "A", "text": "They often work outdoors." },
+        { "id": "B", "text": "Their schedules conflict with the body's internal clock." },
+        { "id": "C", "text": "They eat too much sugar." },
+        { "id": "D", "text": "They exercise less than other workers." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph C says shift workers' schedules conflict with the body's internal clock.",
+      "evidence": "Paragraph C: \"Shift workers are especially vulnerable because their schedules conflict with the body's internal clock\"."
+    },
+    {
+      "id": "ss-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph gives recommended sleep amounts for different age groups?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "D",
+      "acceptedAnswers": ["D"],
+      "explanation": "Paragraph D gives figures for newborns, adults and older adults.",
+      "evidence": "Paragraph D: \"Newborns may sleep fourteen to seventeen hours a day, while most adults function best with seven to nine\"."
+    },
+    {
+      "id": "ss-q7",
+      "number": 7,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph B?",
+      "matchingOptions": [
+        "How much sleep is enough?",
+        "The active work done during sleep",
+        "Why sleep problems are treated with drugs",
+        "The history of sleep research"
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph B describes memory consolidation, waste clearance and immune support — the active work of sleep.",
+      "evidence": "Paragraph B as a whole."
+    },
+    {
+      "id": "ss-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "People who consistently sleep less than six hours are more likely to catch common ______.",
+      "answer": "infections",
+      "acceptedAnswers": ["infections"],
+      "wordLimit": 1,
+      "explanation": "Paragraph B says they are more likely to catch common infections.",
+      "evidence": "Paragraph B: \"more likely to catch common infections\"."
+    },
+    {
+      "id": "ss-q9",
+      "number": 9,
+      "type": "short-answer",
+      "prompt": "What should be limited in the afternoon to support better sleep?",
+      "answer": "caffeine",
+      "acceptedAnswers": ["caffeine"],
+      "wordLimit": 1,
+      "explanation": "Paragraph D recommends limiting caffeine in the afternoon.",
+      "evidence": "Paragraph D: \"limiting caffeine in the afternoon\"."
+    },
+    {
+      "id": "ss-q10",
+      "number": 10,
+      "type": "multiple-choice-multiple",
+      "prompt": "Which TWO benefits of sleep are mentioned in the passage?",
+      "options": [
+        { "id": "A", "text": "Improved memory consolidation" },
+        { "id": "B", "text": "Faster hair growth" },
+        { "id": "C", "text": "Better regulation of appetite" },
+        { "id": "D", "text": "Increased height in adults" },
+        { "id": "E", "text": "Stronger eyesight" }
+      ],
+      "answer": ["A", "C"],
+      "acceptedAnswers": ["A", "C"],
+      "explanation": "Paragraph B mentions memory consolidation and the regulation of appetite and blood sugar.",
+      "evidence": "Paragraph B: \"memory consolidation ... and the regulation of appetite and blood sugar\"."
+    }
+  ]
+}

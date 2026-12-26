@@ -1,0 +1,157 @@
+{
+  "id": "habits",
+  "skill": "reading",
+  "title": "Passage 6 — How habits are built",
+  "level": "medium",
+  "topic": "psychology",
+  "minutes": 20,
+  "bandTarget": 6,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["cognitive", "empathy", "responsibility", "significant"],
+  "paragraphs": [
+    {
+      "label": "A",
+      "text": "A habit is usually defined as a behaviour that has been repeated often enough to become automatic. Psychologists describe habits as loops with three parts: a cue that triggers the behaviour, the routine itself, and a reward that follows. When the same cue appears repeatedly and the reward is consistent, the behaviour gradually requires less conscious attention. This is why an experienced driver can change gear while holding a conversation, and why the same person may struggle to remember whether they locked the door that morning."
+    },
+    {
+      "label": "B",
+      "text": "Laboratory studies show that habits form at very different speeds depending on the complexity of the behaviour and the context. Simple actions, such as drinking a glass of water after breakfast, can become automatic in a few weeks. More elaborate routines, such as a daily exercise programme, may take several months. One frequently cited study followed participants for eighty-four days and found that the average time to reach automaticity was sixty-six days, but the range was wide: some participants needed fewer than twenty days, while others had not reached automaticity when the study ended."
+    },
+    {
+      "label": "C",
+      "text": "Context matters as much as repetition. Habits are closely tied to the places, times and moods in which they are performed, because these features act as cues. Moving house, changing jobs or even rearranging furniture can disrupt established routines, which is why people often report that they exercise more consistently on holiday or lose their routine entirely after a holiday. The practical implication is that building a new habit is easier when it is attached to an existing, stable cue: after brushing your teeth, before your first coffee, immediately after parking the car."
+    },
+    {
+      "label": "D",
+      "text": "Rewards do not have to be large; they need to be immediate. A sense of completion, a ticked box on a checklist or a brief moment of satisfaction can be enough to reinforce a routine. Delayed rewards, by contrast, are weak teachers. The long-term health benefit of exercise is real but distant, which helps explain why so many fitness programmes collapse in the first fortnight, exactly when the behaviour is least automatic and the reward is least visible."
+    },
+    {
+      "label": "E",
+      "text": "Breaking an unwanted habit is harder than forming a new one, partly because the cue is still present and the loop has been rehearsed thousands of times. Advice usually focuses on removing or avoiding the cue, replacing the routine with a similar action that produces a comparable reward, and enlisting social support. Suppressing the behaviour through willpower alone rarely works for long. Researchers therefore suggest making small environmental changes — keeping snacks out of the house, charging a phone in another room — rather than relying on self-control in the moment of temptation."
+    }
+  ],
+  "questions": [
+    {
+      "id": "hb-q1",
+      "number": 1,
+      "type": "true-false-not-given",
+      "prompt": "A habit loop consists of a cue, a routine and a reward.",
+      "answer": "TRUE",
+      "acceptedAnswers": ["true"],
+      "explanation": "Paragraph A defines the loop as having three parts: cue, routine and reward.",
+      "evidence": "Paragraph A: \"a cue that triggers the behaviour, the routine itself, and a reward that follows\"."
+    },
+    {
+      "id": "hb-q2",
+      "number": 2,
+      "type": "true-false-not-given",
+      "prompt": "All habits take exactly sixty-six days to form.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph B reports sixty-six days as an average and stresses that the range was wide.",
+      "evidence": "Paragraph B: \"the average time to reach automaticity was sixty-six days, but the range was wide\"."
+    },
+    {
+      "id": "hb-q3",
+      "number": 3,
+      "type": "true-false-not-given",
+      "prompt": "Moving house tends to strengthen existing habits.",
+      "answer": "FALSE",
+      "acceptedAnswers": ["false"],
+      "explanation": "Paragraph C says moving house can disrupt established routines.",
+      "evidence": "Paragraph C: \"Moving house, changing jobs or even rearranging furniture can disrupt established routines\"."
+    },
+    {
+      "id": "hb-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "Why are immediate rewards more effective than delayed ones, according to paragraph D?",
+      "options": [
+        { "id": "A", "text": "Because they are always larger." },
+        { "id": "B", "text": "Because they reinforce the routine straight away." },
+        { "id": "C", "text": "Because delayed rewards are imaginary." },
+        { "id": "D", "text": "Because immediate rewards cost nothing." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Paragraph D says rewards need to be immediate to reinforce a routine, while delayed rewards are weak teachers.",
+      "evidence": "Paragraph D: \"Rewards do not have to be large; they need to be immediate\"."
+    },
+    {
+      "id": "hb-q5",
+      "number": 5,
+      "type": "multiple-choice-single",
+      "prompt": "What practical advice does paragraph C give for building a new habit?",
+      "options": [
+        { "id": "A", "text": "Attach it to an existing, stable cue." },
+        { "id": "B", "text": "Perform it only on holiday." },
+        { "id": "C", "text": "Change your job." },
+        { "id": "D", "text": "Avoid all routines." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph C recommends attaching a new habit to a stable existing cue.",
+      "evidence": "Paragraph C: \"building a new habit is easier when it is attached to an existing, stable cue\"."
+    },
+    {
+      "id": "hb-q6",
+      "number": 6,
+      "type": "matching-information",
+      "prompt": "Which paragraph explains why many fitness programmes fail in the first two weeks?",
+      "paragraphLabels": ["A", "B", "C", "D", "E"],
+      "answer": "D",
+      "acceptedAnswers": ["D"],
+      "explanation": "Paragraph D links early collapse to distant rewards when the behaviour is least automatic.",
+      "evidence": "Paragraph D: \"so many fitness programmes collapse in the first fortnight\"."
+    },
+    {
+      "id": "hb-q7",
+      "number": 7,
+      "type": "matching-headings",
+      "prompt": "Which heading best fits paragraph E?",
+      "matchingOptions": [
+        "How to interrupt an existing loop",
+        "Why habits are always helpful",
+        "The history of habit research",
+        "How rewards are measured in laboratories"
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Paragraph E is about breaking unwanted habits by removing cues and changing the environment.",
+      "evidence": "Paragraph E as a whole."
+    },
+    {
+      "id": "hb-q8",
+      "number": 8,
+      "type": "sentence-completion",
+      "prompt": "An experienced driver can change gear while holding a ______.",
+      "answer": "conversation",
+      "acceptedAnswers": ["conversation"],
+      "wordLimit": 1,
+      "explanation": "Paragraph A gives this example of automatic behaviour.",
+      "evidence": "Paragraph A: \"an experienced driver can change gear while holding a conversation\"."
+    },
+    {
+      "id": "hb-q9",
+      "number": 9,
+      "type": "short-answer",
+      "prompt": "According to paragraph E, what rarely works for long when trying to suppress a habit?",
+      "answer": "willpower",
+      "acceptedAnswers": ["willpower", "self-control"],
+      "wordLimit": 1,
+      "explanation": "Paragraph E says suppressing behaviour through willpower alone rarely works for long.",
+      "evidence": "Paragraph E: \"Suppressing the behaviour through willpower alone rarely works for long\"."
+    },
+    {
+      "id": "hb-q10",
+      "number": 10,
+      "type": "yes-no-not-given",
+      "prompt": "The writer believes that relying on self-control at the moment of temptation is the most reliable strategy.",
+      "answer": "NO",
+      "acceptedAnswers": ["no"],
+      "explanation": "The writer argues for small environmental changes rather than relying on self-control in the moment.",
+      "evidence": "Paragraph E: \"rather than relying on self-control in the moment of temptation\"."
+    }
+  ]
+}

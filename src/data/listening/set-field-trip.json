@@ -1,0 +1,173 @@
+{
+  "id": "field-trip",
+  "skill": "listening",
+  "title": "Part 3 — Planning a fieldwork report",
+  "level": "hard",
+  "part": 3,
+  "topic": "education",
+  "minutes": 10,
+  "bandTarget": 7,
+  "source": "original",
+  "cambridgeStyle": true,
+  "vocabIds": ["methodology", "sample", "correlation"],
+  "script": [
+    { "speaker": "TUTOR", "text": "So, how did the river survey go?", "marker": "0:00" },
+    { "speaker": "MAYA", "text": "We collected samples from six sites, but I'm worried the results don't fully support our hypothesis.", "marker": "0:04" },
+    { "speaker": "TUTOR", "text": "Which hypothesis?", "marker": "0:12" },
+    { "speaker": "MAYA", "text": "That water clarity drops as you move downstream. It does drop between sites one and four, but at site five the reading is unusually clear.", "marker": "0:15" },
+    { "speaker": "DAN", "text": "That's probably because the treatment plant releases water just above site five. It's cleaner than the river itself at that point.", "marker": "0:28" },
+    { "speaker": "TUTOR", "text": "Good — that's exactly the kind of factor you should acknowledge rather than ignore.", "marker": "0:40" },
+    { "speaker": "MAYA", "text": "So should we remove site five from the data?", "marker": "0:48" },
+    { "speaker": "TUTOR", "text": "No. Removing an awkward result weakens the report. Keep it, but explain it.", "marker": "0:52" },
+    { "speaker": "DAN", "text": "I could add the plant's discharge figures. They publish monthly volumes online.", "marker": "1:02" },
+    { "speaker": "TUTOR", "text": "Do that, and put it in an appendix rather than the main body. The main body should stay focused on your own measurements.", "marker": "1:08" },
+    { "speaker": "MAYA", "text": "We also measured temperature. There's a correlation between temperature and dissolved oxygen, though it's not as strong as we expected.", "marker": "1:22" },
+    { "speaker": "TUTOR", "text": "How many readings per site?", "marker": "1:36" },
+    { "speaker": "MAYA", "text": "Three, taken an hour apart.", "marker": "1:39" },
+    { "speaker": "TUTOR", "text": "Then be careful with the word 'correlation'. With three readings you can describe a trend, but you can't claim a statistical relationship.", "marker": "1:43" },
+    { "speaker": "DAN", "text": "Understood. I'll rewrite that section as 'a possible link' and mention the small sample.", "marker": "1:58" },
+    { "speaker": "TUTOR", "text": "Good. One more thing — your method section needs the time of day for each visit. River conditions change a lot between morning and afternoon.", "marker": "2:06" },
+    { "speaker": "MAYA", "text": "We have those in the field notebook. I'll add a table.", "marker": "2:20" },
+    { "speaker": "TUTOR", "text": "And hand it in by Friday noon, not Friday afternoon. The marking meeting starts at two.", "marker": "2:25" }
+  ],
+  "questions": [
+    {
+      "id": "ft-q1",
+      "number": 1,
+      "type": "multiple-choice-single",
+      "prompt": "What is Maya worried about?",
+      "options": [
+        { "id": "A", "text": "The number of sites they visited" },
+        { "id": "B", "text": "Whether the results support their hypothesis" },
+        { "id": "C", "text": "The cost of the laboratory tests" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "She says the results do not fully support the hypothesis.",
+      "evidence": "\"I'm worried the results don't fully support our hypothesis\"."
+    },
+    {
+      "id": "ft-q2",
+      "number": 2,
+      "type": "multiple-choice-single",
+      "prompt": "Why is site five unusually clear?",
+      "options": [
+        { "id": "A", "text": "It is upstream of all the farms." },
+        { "id": "B", "text": "A treatment plant releases water just above it." },
+        { "id": "C", "text": "The river is wider at that point." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "Dan explains that the treatment plant discharges clean water above site five.",
+      "evidence": "\"the treatment plant releases water just above site five\"."
+    },
+    {
+      "id": "ft-q3",
+      "number": 3,
+      "type": "multiple-choice-single",
+      "prompt": "What does the tutor say about site five?",
+      "options": [
+        { "id": "A", "text": "It should be removed from the data." },
+        { "id": "B", "text": "It should be kept but explained." },
+        { "id": "C", "text": "It should be measured again." }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "He rejects deleting the result and asks them to explain it instead.",
+      "evidence": "\"Keep it, but explain it.\""
+    },
+    {
+      "id": "ft-q4",
+      "number": 4,
+      "type": "multiple-choice-single",
+      "prompt": "Where should the plant's discharge figures go?",
+      "options": [
+        { "id": "A", "text": "In the introduction" },
+        { "id": "B", "text": "In the appendix" },
+        { "id": "C", "text": "In the conclusion" }
+      ],
+      "answer": "B",
+      "acceptedAnswers": ["B"],
+      "explanation": "The tutor wants the external data in an appendix.",
+      "evidence": "\"put it in an appendix rather than the main body\"."
+    },
+    {
+      "id": "ft-q5",
+      "number": 5,
+      "type": "table-completion",
+      "prompt": "Number of readings taken per site: ______",
+      "answer": "3",
+      "acceptedAnswers": ["3", "three"],
+      "wordLimit": 1,
+      "explanation": "Maya took three readings an hour apart.",
+      "evidence": "\"Three, taken an hour apart.\""
+    },
+    {
+      "id": "ft-q6",
+      "number": 6,
+      "type": "multiple-choice-single",
+      "prompt": "Why does the tutor question the word 'correlation'?",
+      "options": [
+        { "id": "A", "text": "The sample is too small to claim a statistical relationship." },
+        { "id": "B", "text": "Temperature was not actually measured." },
+        { "id": "C", "text": "Correlation is not relevant to rivers." }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "Three readings per site allow a trend description, not a statistical claim.",
+      "evidence": "\"With three readings you can describe a trend, but you can't claim a statistical relationship.\""
+    },
+    {
+      "id": "ft-q7",
+      "number": 7,
+      "type": "sentence-completion",
+      "prompt": "Dan will rewrite the section as 'a possible ______'.",
+      "answer": "link",
+      "acceptedAnswers": ["link"],
+      "wordLimit": 1,
+      "explanation": "Dan suggests calling it a possible link.",
+      "evidence": "\"I'll rewrite that section as 'a possible link'\"."
+    },
+    {
+      "id": "ft-q8",
+      "number": 8,
+      "type": "multiple-choice-single",
+      "prompt": "What is missing from the method section?",
+      "options": [
+        { "id": "A", "text": "The time of day of each visit" },
+        { "id": "B", "text": "The names of the sites" },
+        { "id": "C", "text": "The equipment used for testing" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The tutor asks for the visit times because river conditions vary through the day.",
+      "evidence": "\"your method section needs the time of day for each visit\"."
+    },
+    {
+      "id": "ft-q9",
+      "number": 9,
+      "type": "sentence-completion",
+      "prompt": "Maya will put the visit times in a ______.",
+      "answer": "table",
+      "acceptedAnswers": ["table"],
+      "wordLimit": 1,
+      "explanation": "She says she will add a table from the field notebook.",
+      "evidence": "\"We have those in the field notebook. I'll add a table.\""
+    },
+    {
+      "id": "ft-q10",
+      "number": 10,
+      "type": "multiple-choice-single",
+      "prompt": "When must the report be handed in?",
+      "options": [
+        { "id": "A", "text": "Friday noon" },
+        { "id": "B", "text": "Friday afternoon" },
+        { "id": "C", "text": "Two o'clock on Friday" }
+      ],
+      "answer": "A",
+      "acceptedAnswers": ["A"],
+      "explanation": "The marking meeting starts at two, so noon is the deadline.",
+      "evidence": "\"hand it in by Friday noon, not Friday afternoon\"."
+    }
+  ]
+}
