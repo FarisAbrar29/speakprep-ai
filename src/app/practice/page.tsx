@@ -18,6 +18,7 @@ import {
   Square,
   Volume2,
 } from 'lucide-react';
+import { ByokRequiredBanner } from '@/components/ByokRequiredBanner';
 import { MicCheckBanner } from '@/components/MicCheckBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TopicWheelModal } from '@/components/TopicWheelModal';
@@ -580,6 +581,7 @@ function PracticeContent() {
       </header>
 
       <main className="mx-auto max-w-4xl space-y-5 px-4 py-8 sm:px-6">
+        <ByokRequiredBanner featureLabel="Speaking Simulator" />
         <MicCheckBanner />
         {/* Topic Bar + Topic Wheel + Voice Settings */}
         <div className="space-y-3">

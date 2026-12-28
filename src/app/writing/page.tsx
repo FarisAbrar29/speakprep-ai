@@ -17,6 +17,7 @@ import {
   Send,
   Trash2,
 } from 'lucide-react';
+import { ByokRequiredBanner } from '@/components/ByokRequiredBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { getLocalDateKey, getSavedApiKey, saveWritingSession } from '@/lib/storage';
 import { confirmLeaveIfActive, useSessionGuard } from '@/lib/useSessionGuard';
@@ -262,6 +263,7 @@ export default function WritingPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
+        <ByokRequiredBanner featureLabel="AI Writing Evaluator" />
         <div className="flex flex-col gap-2 sm:flex-row">
           <input
             type="text"

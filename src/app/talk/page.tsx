@@ -20,6 +20,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { MascotAvatar } from '@/components/MascotAvatar';
+import { ByokRequiredBanner } from '@/components/ByokRequiredBanner';
 import { MicCheckBanner } from '@/components/MicCheckBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TopicWheelModal } from '@/components/TopicWheelModal';
@@ -395,6 +396,7 @@ export default function TalkPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+        <ByokRequiredBanner featureLabel="1v1 AI Talk" />
         <MicCheckBanner />
         {/* Controls Bar */}
         <section className="paper space-y-3 p-4">

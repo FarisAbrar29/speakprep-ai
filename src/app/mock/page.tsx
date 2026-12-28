@@ -22,6 +22,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { AnswerMap, CambridgeQuestionList } from '@/components/CambridgeQuestionList';
+import { ByokRequiredBanner } from '@/components/ByokRequiredBanner';
 import { MicCheckBanner } from '@/components/MicCheckBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import type { ListeningSet, ReadingPassage } from '@/data/ieltsContentTypes';
@@ -705,6 +706,10 @@ export default function FullMockExamPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+        <ByokRequiredBanner
+          featureLabel="Full Mock Exam (tahap Writing & Speaking)"
+          className="no-print"
+        />
         {stage !== 'intro' && (
           <section className="no-print paper p-3.5">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">

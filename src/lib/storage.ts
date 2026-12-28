@@ -42,6 +42,7 @@ function getApiKeyStorageKey(userId: string | null): string {
 
 export const STORAGE_MUTATION_EVENT = 'speakprep:storage-mutation';
 export const CLOUD_SYNCED_EVENT = 'speakprep:cloud-synced';
+export const BYOK_CHANGED_EVENT = 'speakprep:byok-changed';
 
 export type PracticeSkill = 'speaking' | 'writing' | 'reading' | 'listening';
 
@@ -112,6 +113,7 @@ export function setActiveApiKeyOwner(userId: string | null): void {
   } else {
     localStorage.removeItem(ACTIVE_API_KEY_OWNER_STORAGE);
   }
+  window.dispatchEvent(new Event(BYOK_CHANGED_EVENT));
   emitCloudSynced();
 }
 
@@ -139,6 +141,7 @@ export function saveApiKey(key: string): void {
   if (owner) {
     localStorage.removeItem(LEGACY_API_KEY_STORAGE);
   }
+  window.dispatchEvent(new Event(BYOK_CHANGED_EVENT));
 }
 
 function readSortedSessions<T extends { createdAt: string }>(key: string): T[] {

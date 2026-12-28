@@ -2,7 +2,7 @@
 
 > **Terakhir diperbarui:** 27 Desember 2026  
 > **Lokasi Proyek:** `ielts-ai-prep` (Next.js 16.5.0 • React 19 • TypeScript • Tailwind CSS v4 • GSAP • Gemini API • Supabase • Docker)  
-> **Tahap Saat Ini:** MVP+ Siap Soft-Launch Publik (Tahap 2 Selesai, Audit Bug & ESLint Bersih, Docker Localhost Siap)
+> **Tahap Saat Ini:** Publik Beta Live di Vercel (`https://speakprep-ai.vercel.app`) — Murni BYOK, Aman, Siap QA & Iterasi
 
 ---
 
@@ -62,6 +62,7 @@
 - [x] **CAPTCHA Opsi 2 (`src/components/FieldJournalCaptcha.tsx`):** Interaksi **Geser Stempel Jurnal** (*pointer/touch/keyboard accessible*) dipadukan dengan lapisan anti-bot server **Cloudflare Turnstile** opsional (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) yang terintegrasi ke form masuk, daftar, dan lupa password di `src/app/login/page.tsx`.
 - [x] **Deteksi Email Sudah Terdaftar:** `src/app/login/page.tsx` dan `src/components/AuthModal.tsx` menampilkan *"Akun sudah terdaftar..."* baik saat `Confirm email` aktif maupun nonaktif.
 - [x] **Isolasi API Key BYOK per Akun:** `localStorage` API Key dipisahkan per `user_id` (`src/lib/storage.ts`, `src/components/AuthSyncProvider.tsx`, `src/components/ApiKeyModal.tsx`) dengan migrasi otomatis key lama dan pembersihan saat hapus akun (`src/app/settings/page.tsx`).
+- [x] **Banner Pengingat BYOK (`src/components/ByokRequiredBanner.tsx`):** Muncul otomatis pada `/practice`, `/writing`, `/talk`, dan `/mock` ketika user belum memasang Gemini API Key, dengan tombol 1-klik **"Pasang API Key Gratis"** langsung di halaman.
 - [x] **Kotak Masukan & Lapor Bug:** Modal `src/components/FeedbackModal.tsx` (diakses dari tombol **"Beri Masukan / Bug"** di Sidebar Kiri), endpoint `POST /api/feedback`, dan skema RLS `public.user_feedback` (`supabase/feedback.sql` & `supabase/schema.sql`).
 - [x] **Kesiapan Deploy Produksi (Tahap 1B):** Endpoint publik `GET /api/health`, `next.config.ts` adaptif Vercel/Docker/Linux, `.gitignore` mengizinkan `.env.example`, repositori Git lokal terinisialisasi (`branch: main`), dan panduan rilis lengkap di `DEPLOY_GUIDE.md`.
 
@@ -70,6 +71,7 @@
 - `npx tsc --noEmit` — **Lulus (0 error TypeScript)**.
 - `npm run build` (Next.js 16.5.0 Turbopack) — **Lulus (`33/33` halaman statis + dynamic routes + `/api/feedback` + `/api/health` + `/reset-password` + `/settings` + `/mock` + `/api/shadowing` + `ƒ Proxy (Middleware)` + output `standalone`)**.
 - **Docker Localhost (`speakprep-ai`):** Terverifikasi berjalan di `http://localhost:3000` (`/` → `307` redirect ke `/login`, `/login` → `200 OK`, `/manifest.webmanifest` → `200 OK`).
+- **Produksi Live Vercel (`https://speakprep-ai.vercel.app`):** Terverifikasi aktif (`GET /` → `307 /login`, `GET /login` → `200 OK`, `GET /manifest.webmanifest` → `200 OK`, `GET /api/health` → `200 OK`, `POST /api/question` tanpa login → `401`, serta HTTP Security Headers lengkap aktif).
 
 ---
 
@@ -79,7 +81,8 @@
 - [x] **Lupa Password & Halaman Pengaturan Profil:** Alur *Forgot / Reset Password* (`resetPasswordForEmail` di `/login`, halaman `/reset-password`, pengecualian di `src/lib/supabase/proxy.ts`), halaman `/settings` (ubah nama tampilan, ganti password, hapus akun permanen dengan konfirmasi), SQL RPC `public.delete_own_account()` (`supabase/account_delete.sql` & `supabase/schema.sql`), plus tautan di Sidebar Kiri & `AuthModal`.
 - [x] **Hardening Error BYOK & Template Environment:** Pesan error Bahasa Indonesia untuk API Key tidak valid (`401/403`) & kuota habis (`429`) di `src/lib/gemini.ts`, serta file template `.env.example` tanpa nilai rahasia.
 - [x] **Persiapan Deploy & Repository (Tahap 1B Kode):** Fitur **"Beri Masukan / Bug"** (`user_feedback`), healthcheck `/api/health`, `next.config.ts` siap Vercel/Docker, inisialisasi Git (`main`), dan panduan lengkap [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md).
-- [ ] **Publikasi Live (Tindakan Dashboard):** Jalankan `supabase/account_delete.sql` & `supabase/feedback.sql` di Supabase SQL Editor → push ke GitHub → deploy ke Vercel (kosongkan `GEMINI_API_KEY` agar murni BYOK) atau VPS/Docker → atur Redirect URLs, Confirm email + Custom SMTP, Google OAuth, dan Cloudflare Turnstile.
+- [x] **Deploy Produksi Live di Vercel (`https://speakprep-ai.vercel.app`):** Push ke GitHub → deploy otomatis di Vercel dengan HTTPS, env Supabase aktif, dan `GEMINI_API_KEY` kosong agar 100% murni BYOK.
+- [ ] **Penguatan Dashboard Supabase & Anti-Bot Server (Opsional Lanjutan):** Pastikan `Site URL` & `Redirect URLs` (`https://speakprep-ai.vercel.app/**`) serta skrip SQL (`account_delete.sql`, `feedback.sql`, `storage.sql`) aktif; lanjut pasang Custom SMTP (Resend/Brevo), Google OAuth, dan Cloudflare Turnstile (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`).
 - [ ] **QA Lintas Perangkat:** Uji sinkronisasi akun yang sama di Laptop & HP, uji izin mikrofon di Chrome Android & Safari iOS, dan uji pesan error saat kuota API BYOK habis.
 
 ### Tahap 2 — Fitur Peningkat Retensi & Kedalaman Belajar *(Selesai)*
