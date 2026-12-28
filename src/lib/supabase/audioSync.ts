@@ -1,15 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  getAudioFileExtension,
+  normalizeAudioMimeType,
+} from '@/lib/audioRecorder';
 
 const SPEAKING_AUDIO_BUCKET = 'speaking-audio';
-
-function extensionForMime(mimeType: string): string {
-  const lower = mimeType.toLowerCase();
-  if (lower.includes('mp4') || lower.includes('m4a')) return 'm4a';
-  if (lower.includes('ogg')) return 'ogg';
-  if (lower.includes('mpeg') || lower.includes('mp3')) return 'mp3';
-  if (lower.includes('wav')) return 'wav';
-  return 'webm';
-}
 
 export async function uploadSpeakingAudioToCloud(
   supabase: SupabaseClient,
@@ -18,13 +13,14 @@ export async function uploadSpeakingAudioToCloud(
   blob: Blob
 ): Promise<string | null> {
   try {
-    const ext = extensionForMime(blob.type || 'audio/webm');
+    const cleanMime = normalizeAudioMimeType(blob.type);
+    const ext = getAudioFileExtension(cleanMime);
     const path = `${userId}/${sessionId}.${ext}`;
     const { error } = await supabase.storage
       .from(SPEAKING_AUDIO_BUCKET)
       .upload(path, blob, {
         upsert: true,
-        contentType: blob.type || 'audio/webm',
+        contentType: cleanMime,
       });
 
     if (error) {

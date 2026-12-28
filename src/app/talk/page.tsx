@@ -25,6 +25,10 @@ import { MicCheckBanner } from '@/components/MicCheckBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TopicWheelModal } from '@/components/TopicWheelModal';
 import { OrbState } from '@/components/VoiceOrb';
+import {
+  buildRecordedAudioBlob,
+  createBestAudioRecorder,
+} from '@/lib/audioRecorder';
 import { getSavedApiKey, saveVocabCard } from '@/lib/storage';
 import { playSpeech, TtsAccent, TtsEngine, TtsVoiceName } from '@/lib/ttsClient';
 import {
@@ -268,7 +272,7 @@ export default function TalkPage() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
-      const recorder = new MediaRecorder(stream);
+      const { recorder, mimeType: selectedMime } = createBestAudioRecorder(stream);
       chunksRef.current = [];
 
       recorder.ondataavailable = (e) => {
@@ -276,7 +280,11 @@ export default function TalkPage() {
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        const blob = buildRecordedAudioBlob(
+          chunksRef.current,
+          recorder.mimeType,
+          selectedMime
+        );
         stream.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
         if (blob.size > 0) {
@@ -287,7 +295,7 @@ export default function TalkPage() {
       };
 
       mediaRecorderRef.current = recorder;
-      recorder.start();
+      recorder.start(250);
       setOrbState('recording');
       setRecordSeconds(0);
 

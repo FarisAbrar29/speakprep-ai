@@ -28,6 +28,10 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import type { ListeningSet, ReadingPassage } from '@/data/ieltsContentTypes';
 import { LISTENING_SETS } from '@/data/listening';
 import { READING_PASSAGES } from '@/data/reading';
+import {
+  buildRecordedAudioBlob,
+  createBestAudioRecorder,
+} from '@/lib/audioRecorder';
 import { saveAudioBlob } from '@/lib/audioStorage';
 import { accuracyToBand, gradeQuestion } from '@/lib/grading';
 import {
@@ -496,7 +500,7 @@ export default function FullMockExamPage() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       chunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
+      const { recorder, mimeType: selectedMime } = createBestAudioRecorder(stream);
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (e) => {
@@ -504,8 +508,11 @@ export default function FullMockExamPage() {
       };
 
       recorder.onstop = () => {
-        const mimeType = recorder.mimeType || 'audio/webm';
-        const blob = new Blob(chunksRef.current, { type: mimeType });
+        const blob = buildRecordedAudioBlob(
+          chunksRef.current,
+          recorder.mimeType,
+          selectedMime
+        );
         stream.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
         if (blob.size > 0) {
@@ -515,7 +522,7 @@ export default function FullMockExamPage() {
         }
       };
 
-      recorder.start();
+      recorder.start(250);
       setRecording(true);
       setRecordSeconds(0);
       recordTimerRef.current = setInterval(() => {

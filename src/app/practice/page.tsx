@@ -23,6 +23,10 @@ import { MicCheckBanner } from '@/components/MicCheckBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TopicWheelModal } from '@/components/TopicWheelModal';
 import { OrbState, VoiceOrb } from '@/components/VoiceOrb';
+import {
+  buildRecordedAudioBlob,
+  createBestAudioRecorder,
+} from '@/lib/audioRecorder';
 import { saveAudioBlob } from '@/lib/audioStorage';
 import { getLocalDateKey, getSavedApiKey, saveSession } from '@/lib/storage';
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -265,7 +269,7 @@ function PracticeContent() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
-      const recorder = new MediaRecorder(stream);
+      const { recorder, mimeType: selectedMime } = createBestAudioRecorder(stream);
       chunksRef.current = [];
 
       try {
@@ -273,6 +277,9 @@ function PracticeContent() {
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         const audioCtx = new AudioContextCtor();
+        if (audioCtx.state === 'suspended') {
+          void audioCtx.resume();
+        }
         audioCtxRef.current = audioCtx;
         const source = audioCtx.createMediaStreamSource(stream);
         const analyser = audioCtx.createAnalyser();
@@ -304,7 +311,11 @@ function PracticeContent() {
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        const blob = buildRecordedAudioBlob(
+          chunksRef.current,
+          recorder.mimeType,
+          selectedMime
+        );
         setAudioBlob(blob);
         setAudioUrl(URL.createObjectURL(blob));
         stream.getTracks().forEach((track) => track.stop());
@@ -313,7 +324,7 @@ function PracticeContent() {
       };
 
       mediaRecorderRef.current = recorder;
-      recorder.start();
+      recorder.start(250);
       setOrbState('recording');
       setRecordSeconds(0);
 

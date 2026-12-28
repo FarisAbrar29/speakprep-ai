@@ -16,8 +16,75 @@ export interface PlaySpeechParams {
   onEnd?: (wasStopped?: boolean) => void;
 }
 
+const SILENT_WAV_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+let sharedAudioEl: HTMLAudioElement | null = null;
+let audioUnlocked = false;
+let unlockListenersAttached = false;
+let activePlayToken = 0;
+
+function getSharedAudioElement(): HTMLAudioElement {
+  if (!sharedAudioEl) {
+    sharedAudioEl = new Audio();
+    sharedAudioEl.setAttribute('playsinline', 'true');
+    sharedAudioEl.preload = 'auto';
+  }
+  return sharedAudioEl;
+}
+
+export function unlockAudioPlayback(): void {
+  if (typeof window === 'undefined' || audioUnlocked) return;
+  try {
+    const el = getSharedAudioElement();
+    el.muted = true;
+    el.src = SILENT_WAV_URI;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          el.pause();
+          el.currentTime = 0;
+          el.muted = false;
+          audioUnlocked = true;
+        })
+        .catch(() => {
+          el.muted = false;
+        });
+    } else {
+      el.muted = false;
+      audioUnlocked = true;
+    }
+  } catch {
+    // Non-fatal on restricted environments
+  }
+}
+
+function ensureUnlockListeners(): void {
+  if (typeof window === 'undefined' || unlockListenersAttached) return;
+  unlockListenersAttached = true;
+
+  const onFirstGesture = () => {
+    unlockAudioPlayback();
+    window.removeEventListener('pointerdown', onFirstGesture);
+    window.removeEventListener('touchstart', onFirstGesture);
+    window.removeEventListener('keydown', onFirstGesture);
+  };
+
+  window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+  window.addEventListener('touchstart', onFirstGesture, { passive: true });
+  window.addEventListener('keydown', onFirstGesture, { passive: true });
+}
+
+if (typeof window !== 'undefined') {
+  ensureUnlockListeners();
+}
+
 function speakWithBrowserFallback(
-  params: Pick<PlaySpeechParams, 'text' | 'accent' | 'lang' | 'rate' | 'onStart' | 'onEnd'>,
+  params: Pick<
+    PlaySpeechParams,
+    'text' | 'accent' | 'lang' | 'rate' | 'onStart' | 'onEnd'
+  >,
   isStopped: () => boolean
 ) {
   if (
@@ -51,7 +118,9 @@ function speakWithBrowserFallback(
 
   const matching = voices
     .filter((v) =>
-      lang === 'id' ? v.lang.toLowerCase().startsWith('id') : v.lang.toLowerCase().startsWith('en')
+      lang === 'id'
+        ? v.lang.toLowerCase().startsWith('id')
+        : v.lang.toLowerCase().startsWith('en')
     )
     .sort((a, b) => scoreVoice(b) - scoreVoice(a));
 
@@ -73,15 +142,21 @@ function speakWithBrowserFallback(
 
 export function playSpeech(params: PlaySpeechParams): { stop: () => void } {
   let stopped = false;
+  const myToken = ++activePlayToken;
   const controller = new AbortController();
-  let audioEl: HTMLAudioElement | null = null;
   let objectUrl: string | null = null;
 
+  ensureUnlockListeners();
+  unlockAudioPlayback();
+
   const cleanupAudio = () => {
-    if (audioEl) {
-      audioEl.pause();
-      audioEl.src = '';
-      audioEl = null;
+    if (sharedAudioEl && activePlayToken === myToken) {
+      sharedAudioEl.onplay = null;
+      sharedAudioEl.onended = null;
+      sharedAudioEl.onerror = null;
+      sharedAudioEl.pause();
+      sharedAudioEl.removeAttribute('src');
+      sharedAudioEl.load();
     }
     if (objectUrl) {
       URL.revokeObjectURL(objectUrl);
@@ -106,11 +181,11 @@ export function playSpeech(params: PlaySpeechParams): { stop: () => void } {
   }
 
   if (params.engine === 'browser') {
-    speakWithBrowserFallback(params, () => stopped);
+    speakWithBrowserFallback(params, () => stopped || activePlayToken !== myToken);
     return { stop };
   }
 
-  // Gemini Natural TTS with automatic fallback to Browser TTS
+  // Gemini Natural TTS using a shared unlocked audio element for Safari iOS
   void (async () => {
     try {
       params.onStart?.();
@@ -131,36 +206,38 @@ export function playSpeech(params: PlaySpeechParams): { stop: () => void } {
         }),
       });
 
-      if (stopped) return;
+      if (stopped || activePlayToken !== myToken) return;
       if (!res.ok) {
         throw new Error('Gemini TTS unavailable');
       }
 
       const blob = await res.blob();
-      if (stopped) return;
+      if (stopped || activePlayToken !== myToken) return;
 
       objectUrl = URL.createObjectURL(blob);
-      audioEl = new Audio(objectUrl);
-      audioEl.playbackRate = params.rate ?? 1.0;
-
-      audioEl.onplay = () => {
-        if (!stopped) params.onStart?.();
+      const el = getSharedAudioElement();
+      el.muted = false;
+      el.onplay = () => {
+        if (!stopped && activePlayToken === myToken) params.onStart?.();
       };
-      audioEl.onended = () => {
+      el.onended = () => {
         cleanupAudio();
-        if (!stopped) params.onEnd?.(false);
+        if (!stopped && activePlayToken === myToken) params.onEnd?.(false);
       };
-      audioEl.onerror = () => {
+      el.onerror = () => {
         cleanupAudio();
-        if (!stopped) params.onEnd?.(false);
+        if (!stopped && activePlayToken === myToken) params.onEnd?.(false);
       };
 
-      await audioEl.play();
+      el.src = objectUrl;
+      el.playbackRate = params.rate ?? 1.0;
+
+      await el.play();
+      audioUnlocked = true;
     } catch {
       cleanupAudio();
-      if (!stopped) {
-        speakWithBrowserFallback(params, () => stopped);
-      }
+      if (stopped || activePlayToken !== myToken) return;
+      speakWithBrowserFallback(params, () => stopped || activePlayToken !== myToken);
     }
   })();
 

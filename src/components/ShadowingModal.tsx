@@ -11,6 +11,10 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import {
+  buildRecordedAudioBlob,
+  createBestAudioRecorder,
+} from '@/lib/audioRecorder';
 import { getSavedApiKey } from '@/lib/storage';
 import { playSpeech, TtsAccent, TtsEngine } from '@/lib/ttsClient';
 import { ShadowingEvaluation } from '@/types/ielts';
@@ -138,7 +142,7 @@ export function ShadowingModal({
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       chunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
+      const { recorder, mimeType: selectedMime } = createBestAudioRecorder(stream);
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (e) => {
@@ -146,8 +150,11 @@ export function ShadowingModal({
       };
 
       recorder.onstop = () => {
-        const mimeType = recorder.mimeType || 'audio/webm';
-        const blob = new Blob(chunksRef.current, { type: mimeType });
+        const blob = buildRecordedAudioBlob(
+          chunksRef.current,
+          recorder.mimeType,
+          selectedMime
+        );
         stream.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
         if (blob.size > 0) {
@@ -155,7 +162,7 @@ export function ShadowingModal({
         }
       };
 
-      recorder.start();
+      recorder.start(250);
       setRecording(true);
       setRecordSeconds(0);
       timerRef.current = setInterval(() => {

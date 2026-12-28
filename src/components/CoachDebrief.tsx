@@ -10,6 +10,11 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import {
+  buildRecordedAudioBlob,
+  createBestAudioRecorder,
+  getAudioFileExtension,
+} from '@/lib/audioRecorder';
 import { getSavedApiKey } from '@/lib/storage';
 import { playSpeech, TtsEngine, TtsVoiceName } from '@/lib/ttsClient';
 import { CoachPersona, SpeakingSession } from '@/types/ielts';
@@ -105,7 +110,8 @@ Key Improvements: ${session.evaluation.improvementsId.join('; ')}`;
         formData.append('userText', payload.text);
       }
       if (payload.audio) {
-        formData.append('audio', payload.audio, 'coach-voice.webm');
+        const ext = getAudioFileExtension(payload.audio.type);
+        formData.append('audio', payload.audio, `coach-voice.${ext}`);
       }
 
       const res = await fetch('/api/coach', {
@@ -152,7 +158,7 @@ Key Improvements: ${session.evaluation.improvementsId.join('; ')}`;
     setError(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
+      const { recorder, mimeType: selectedMime } = createBestAudioRecorder(stream);
       chunksRef.current = [];
 
       recorder.ondataavailable = (ev) => {
@@ -160,13 +166,17 @@ Key Improvements: ${session.evaluation.improvementsId.join('; ')}`;
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        const blob = buildRecordedAudioBlob(
+          chunksRef.current,
+          recorder.mimeType,
+          selectedMime
+        );
         stream.getTracks().forEach((t) => t.stop());
         void sendToCoach({ audio: blob });
       };
 
       mediaRecorderRef.current = recorder;
-      recorder.start();
+      recorder.start(250);
       setRecording(true);
     } catch {
       setError('Izin mikrofon ditolak atau tidak tersedia.');
