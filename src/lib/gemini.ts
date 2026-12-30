@@ -1,4 +1,10 @@
 import { GoogleGenAI, Type } from '@google/genai';
+import type {
+  CambridgeQuestion,
+  ContentLevel,
+  ListeningSet,
+  ReadingPassage,
+} from '@/data/ieltsContentTypes';
 import {
   CoachPersona,
   MascotMood,
@@ -1272,4 +1278,318 @@ Listen carefully to the audio and evaluate pronunciation, clarity, word stress, 
     throw new Error('Gemini tidak mengembalikan hasil evaluasi Shadowing.');
   }
   return JSON.parse(text) as ShadowingEvaluation;
+}
+
+const BAND_BY_LEVEL: Record<ContentLevel, number> = {
+  easy: 6.0,
+  medium: 7.0,
+  hard: 8.0,
+};
+
+export async function generateReadingPassage(params: {
+  apiKey: string;
+  level: ContentLevel;
+  topic?: string;
+}): Promise<ReadingPassage> {
+  const ai = createGeminiClient(params.apiKey);
+  const topicHint = params.topic?.trim()
+    ? `Use the topic: "${params.topic.trim()}".`
+    : 'Choose an engaging IELTS Academic topic (science, ecology, urban history, psychology, or technology).';
+
+  const levelGuide =
+    params.level === 'easy'
+      ? 'Target Band 5.5-6.0 vocabulary and straightforward structure.'
+      : params.level === 'hard'
+        ? 'Target Band 7.5-8.5 dense academic prose with subtle paraphrasing and nuanced distractors.'
+        : 'Target Band 6.5-7.0 balanced academic prose with clear paraphrasing.';
+
+  const response = await generateWithFallback(ai, {
+    contents: [
+      `Create an ORIGINAL IELTS Academic Reading passage with 6 Cambridge-style questions.
+${topicHint}
+${levelGuide}
+
+Requirements:
+1. Exactly 4 academic paragraphs labeled "A", "B", "C", "D" (90-130 words each).
+2. Exactly 6 questions numbered 1 to 6:
+   - Questions 1 and 2: type "true-false-not-given" with answer exactly "TRUE", "FALSE", or "NOT GIVEN".
+   - Questions 3 and 4: type "multiple-choice-single" with 4 options labeled id "A", "B", "C", "D" and answer matching one id.
+   - Questions 5 and 6: type "sentence-completion" with a blank "____", wordLimit = 2, answer copied verbatim (1-2 words) from the passage, and acceptedAnswers array including case variations.
+3. For EVERY question, provide:
+   - evidence: exact short quote copied verbatim from one paragraph.
+   - explanation: concise clear explanation in Bahasa Indonesia.`,
+    ],
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          topic: { type: Type.STRING },
+          paragraphs: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                label: { type: Type.STRING },
+                text: { type: Type.STRING },
+              },
+              required: ['label', 'text'],
+            },
+          },
+          questions: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                number: { type: Type.INTEGER },
+                type: { type: Type.STRING },
+                prompt: { type: Type.STRING },
+                answer: { type: Type.STRING },
+                acceptedAnswers: { type: Type.ARRAY, items: { type: Type.STRING } },
+                options: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      id: { type: Type.STRING },
+                      text: { type: Type.STRING },
+                    },
+                    required: ['id', 'text'],
+                  },
+                },
+                wordLimit: { type: Type.INTEGER },
+                evidence: { type: Type.STRING },
+                explanation: { type: Type.STRING },
+              },
+              required: ['number', 'type', 'prompt', 'answer', 'explanation'],
+            },
+          },
+        },
+        required: ['title', 'topic', 'paragraphs', 'questions'],
+      },
+    },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error('Gemini tidak mengembalikan passage Reading.');
+  }
+
+  const parsed = JSON.parse(text) as {
+    title: string;
+    topic: string;
+    paragraphs: { label: string; text: string }[];
+    questions: {
+      number: number;
+      type: string;
+      prompt: string;
+      answer: string;
+      acceptedAnswers?: string[];
+      options?: { id: string; text: string }[];
+      wordLimit?: number;
+      evidence?: string;
+      explanation: string;
+    }[];
+  };
+
+  const passageId = `ai-read-${crypto.randomUUID().slice(0, 8)}`;
+  const normalizedQuestions: CambridgeQuestion[] = parsed.questions.map((q, idx) => {
+    const qType =
+      q.type === 'true-false-not-given' ||
+      q.type === 'multiple-choice-single' ||
+      q.type === 'sentence-completion'
+        ? q.type
+        : 'sentence-completion';
+    return {
+      id: `${passageId}-q${idx + 1}`,
+      number: idx + 1,
+      type: qType,
+      prompt: q.prompt,
+      answer: q.answer.trim(),
+      acceptedAnswers:
+        q.acceptedAnswers && q.acceptedAnswers.length > 0
+          ? q.acceptedAnswers
+          : qType === 'sentence-completion'
+            ? [q.answer.trim()]
+            : undefined,
+      options: q.options && q.options.length > 0 ? q.options : undefined,
+      wordLimit: qType === 'sentence-completion' ? (q.wordLimit ?? 2) : undefined,
+      evidence: q.evidence,
+      explanation: q.explanation,
+    };
+  });
+
+  return {
+    id: passageId,
+    skill: 'reading',
+    title: parsed.title.trim(),
+    level: params.level,
+    topic: parsed.topic.trim(),
+    minutes: 15,
+    bandTarget: BAND_BY_LEVEL[params.level],
+    source: 'original',
+    cambridgeStyle: true,
+    vocabIds: [],
+    paragraphs: parsed.paragraphs.slice(0, 4).map((p, i) => ({
+      label: p.label?.trim() || String.fromCharCode(65 + i),
+      text: p.text.trim(),
+    })),
+    questions: normalizedQuestions,
+  };
+}
+
+export async function generateListeningSet(params: {
+  apiKey: string;
+  part: 1 | 2 | 3 | 4;
+  level: ContentLevel;
+  topic?: string;
+}): Promise<ListeningSet> {
+  const ai = createGeminiClient(params.apiKey);
+  const topicHint = params.topic?.trim()
+    ? `Use the topic: "${params.topic.trim()}".`
+    : 'Choose a realistic IELTS Listening topic matching the part format.';
+
+  const partGuide =
+    params.part === 1
+      ? 'Part 1: Everyday 2-speaker conversation (e.g., booking, inquiry, membership, accommodation) with natural self-corrections.'
+      : params.part === 2
+        ? 'Part 2: Single-speaker monologue (e.g., guided tour, community orientation, local facility briefing).'
+        : params.part === 3
+          ? 'Part 3: Academic 2-to-3 speaker discussion (students and tutor discussing a project/assignment).'
+          : 'Part 4: Academic university lecture monologue (single speaker explaining research or historical/scientific topic).';
+
+  const response = await generateWithFallback(ai, {
+    contents: [
+      `Create an ORIGINAL IELTS Listening practice script and 6 Cambridge-style questions.
+${partGuide}
+${topicHint}
+Difficulty level: ${params.level} (Band target ${BAND_BY_LEVEL[params.level]}).
+
+Requirements:
+1. script: 8 to 12 natural spoken lines (speaker name + concise spoken text, English only, realistic distractors/corrections).
+2. Exactly 6 questions numbered 1 to 6 in chronological order of the script:
+   - Questions 1 to 3: type "multiple-choice-single" with 3 options labeled id "A", "B", "C" and answer matching one id.
+   - Questions 4 to 6: type "note-completion" with a blank "____", wordLimit = 2, answer copied verbatim (1-2 words/numbers) from the script, and acceptedAnswers array.
+3. For EVERY question, provide:
+   - evidence: exact short quote copied verbatim from the script.
+   - explanation: concise clear explanation in Bahasa Indonesia.`,
+    ],
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          topic: { type: Type.STRING },
+          script: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                speaker: { type: Type.STRING },
+                text: { type: Type.STRING },
+              },
+              required: ['speaker', 'text'],
+            },
+          },
+          questions: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                number: { type: Type.INTEGER },
+                type: { type: Type.STRING },
+                prompt: { type: Type.STRING },
+                answer: { type: Type.STRING },
+                acceptedAnswers: { type: Type.ARRAY, items: { type: Type.STRING } },
+                options: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      id: { type: Type.STRING },
+                      text: { type: Type.STRING },
+                    },
+                    required: ['id', 'text'],
+                  },
+                },
+                wordLimit: { type: Type.INTEGER },
+                evidence: { type: Type.STRING },
+                explanation: { type: Type.STRING },
+              },
+              required: ['number', 'type', 'prompt', 'answer', 'explanation'],
+            },
+          },
+        },
+        required: ['title', 'topic', 'script', 'questions'],
+      },
+    },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error('Gemini tidak mengembalikan paket soal Listening.');
+  }
+
+  const parsed = JSON.parse(text) as {
+    title: string;
+    topic: string;
+    script: { speaker: string; text: string }[];
+    questions: {
+      number: number;
+      type: string;
+      prompt: string;
+      answer: string;
+      acceptedAnswers?: string[];
+      options?: { id: string; text: string }[];
+      wordLimit?: number;
+      evidence?: string;
+      explanation: string;
+    }[];
+  };
+
+  const setId = `ai-listen-${crypto.randomUUID().slice(0, 8)}`;
+  const normalizedQuestions: CambridgeQuestion[] = parsed.questions.map((q, idx) => {
+    const qType =
+      q.type === 'multiple-choice-single' || q.type === 'note-completion'
+        ? q.type
+        : 'note-completion';
+    return {
+      id: `${setId}-q${idx + 1}`,
+      number: idx + 1,
+      type: qType,
+      prompt: q.prompt,
+      answer: q.answer.trim(),
+      acceptedAnswers:
+        q.acceptedAnswers && q.acceptedAnswers.length > 0
+          ? q.acceptedAnswers
+          : qType === 'note-completion'
+            ? [q.answer.trim()]
+            : undefined,
+      options: q.options && q.options.length > 0 ? q.options : undefined,
+      wordLimit: qType === 'note-completion' ? (q.wordLimit ?? 2) : undefined,
+      evidence: q.evidence,
+      explanation: q.explanation,
+    };
+  });
+
+  return {
+    id: setId,
+    skill: 'listening',
+    title: parsed.title.trim(),
+    level: params.level,
+    part: params.part,
+    topic: parsed.topic.trim(),
+    minutes: 8,
+    bandTarget: BAND_BY_LEVEL[params.level],
+    source: 'original',
+    cambridgeStyle: true,
+    vocabIds: [],
+    script: parsed.script.map((line) => ({
+      speaker: line.speaker.trim() || 'Speaker',
+      text: line.text.trim(),
+    })),
+    questions: normalizedQuestions,
+  };
 }

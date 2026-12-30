@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { Check, CheckCircle2, LocateFixed, XCircle } from 'lucide-react';
 import { CambridgeQuestion } from '@/data/ieltsContentTypes';
 import { gradeQuestion } from '@/lib/grading';
 
@@ -11,6 +11,7 @@ interface CambridgeQuestionListProps {
   answers: AnswerMap;
   onChange: (questionId: string, value: string | string[]) => void;
   submitted: boolean;
+  onJumpToEvidence?: (evidence: string) => void;
 }
 
 const QUESTION_TYPE_LABEL: Record<string, string> = {
@@ -32,6 +33,7 @@ export function CambridgeQuestionList({
   answers,
   onChange,
   submitted,
+  onJumpToEvidence,
 }: CambridgeQuestionListProps) {
   const toggleMultiOption = (q: CambridgeQuestion, optionId: string) => {
     if (submitted) return;
@@ -62,9 +64,13 @@ export function CambridgeQuestionList({
             : 'border-danger/60 bg-danger/5';
 
         return (
-          <div key={q.id} className={`paper space-y-3 p-4 ${cardBorderClass}`}>
+          <div
+            key={q.id}
+            id={`question-${q.id}`}
+            className={`paper scroll-mt-36 space-y-3 p-4 ${cardBorderClass}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="flex h-6 w-6 items-center justify-center rounded-md border border-border bg-muted text-xs font-extrabold text-foreground tabular-nums">
                   {q.number}
                 </span>
@@ -115,12 +121,13 @@ export function CambridgeQuestionList({
                       type="button"
                       disabled={submitted}
                       onClick={() => onChange(q.id, choice)}
-                      className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                         selected
-                          ? 'border-foreground bg-accent text-accent-foreground'
-                          : 'border-border bg-background text-muted-foreground hover:text-foreground'
+                          ? 'border-accent-strong bg-accent text-accent-foreground shadow-sm ring-2 ring-accent-strong/35'
+                          : 'border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground'
                       }`}
                     >
+                      {selected && <Check className="h-3.5 w-3.5" />}
                       {choice}
                     </button>
                   );
@@ -141,20 +148,23 @@ export function CambridgeQuestionList({
                       onClick={() => onChange(q.id, opt.id)}
                       className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs transition ${
                         selected
-                          ? 'border-foreground bg-accent/25 font-bold text-foreground'
-                          : 'border-border bg-background text-foreground hover:bg-muted/60'
+                          ? 'border-accent-strong bg-accent/20 font-bold text-foreground ring-2 ring-accent-strong/35'
+                          : 'border-border bg-background text-foreground/90 hover:border-foreground/40 hover:bg-muted/60'
                       }`}
                     >
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px] font-extrabold ${
                           selected
-                            ? 'border-foreground bg-accent text-accent-foreground'
+                            ? 'border-accent-strong bg-accent text-accent-foreground'
                             : 'border-border bg-muted text-muted-foreground'
                         }`}
                       >
                         {opt.id}
                       </span>
-                      <span className="leading-relaxed">{opt.text}</span>
+                      <span className="flex-1 leading-relaxed">{opt.text}</span>
+                      {selected && (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" />
+                      )}
                     </button>
                   );
                 })}
@@ -178,20 +188,23 @@ export function CambridgeQuestionList({
                       onClick={() => toggleMultiOption(q, opt.id)}
                       className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs transition ${
                         selected
-                          ? 'border-foreground bg-accent/25 font-bold text-foreground'
-                          : 'border-border bg-background text-foreground hover:bg-muted/60'
+                          ? 'border-accent-strong bg-accent/20 font-bold text-foreground ring-2 ring-accent-strong/35'
+                          : 'border-border bg-background text-foreground/90 hover:border-foreground/40 hover:bg-muted/60'
                       }`}
                     >
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px] font-extrabold ${
                           selected
-                            ? 'border-foreground bg-accent text-accent-foreground'
+                            ? 'border-accent-strong bg-accent text-accent-foreground'
                             : 'border-border bg-muted text-muted-foreground'
                         }`}
                       >
                         {opt.id}
                       </span>
-                      <span className="leading-relaxed">{opt.text}</span>
+                      <span className="flex-1 leading-relaxed">{opt.text}</span>
+                      {selected && (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" />
+                      )}
                     </button>
                   );
                 })}
@@ -212,20 +225,23 @@ export function CambridgeQuestionList({
                       onClick={() => onChange(q.id, letter)}
                       className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs transition ${
                         selected
-                          ? 'border-foreground bg-accent/25 font-bold text-foreground'
-                          : 'border-border bg-background text-foreground hover:bg-muted/60'
+                          ? 'border-accent-strong bg-accent/20 font-bold text-foreground ring-2 ring-accent-strong/35'
+                          : 'border-border bg-background text-foreground/90 hover:border-foreground/40 hover:bg-muted/60'
                       }`}
                     >
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px] font-extrabold ${
                           selected
-                            ? 'border-foreground bg-accent text-accent-foreground'
+                            ? 'border-accent-strong bg-accent text-accent-foreground'
                             : 'border-border bg-muted text-muted-foreground'
                         }`}
                       >
                         {letter}
                       </span>
-                      <span className="leading-relaxed">{headingText}</span>
+                      <span className="flex-1 leading-relaxed">{headingText}</span>
+                      {selected && (
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" />
+                      )}
                     </button>
                   );
                 })}
@@ -243,12 +259,13 @@ export function CambridgeQuestionList({
                       type="button"
                       disabled={submitted}
                       onClick={() => onChange(q.id, label)}
-                      className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
                         selected
-                          ? 'border-foreground bg-accent text-accent-foreground'
-                          : 'border-border bg-background text-muted-foreground hover:text-foreground'
+                          ? 'border-accent-strong bg-accent text-accent-foreground shadow-sm ring-2 ring-accent-strong/35'
+                          : 'border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground'
                       }`}
                     >
+                      {selected && <Check className="h-3.5 w-3.5" />}
                       Paragraf {label}
                     </button>
                   );
@@ -268,7 +285,7 @@ export function CambridgeQuestionList({
                 value={typeof userAns === 'string' ? userAns : ''}
                 onChange={(e) => onChange(q.id, e.target.value)}
                 placeholder="Ketik jawaban singkat sesuai teks/audio..."
-                className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none disabled:opacity-80"
+                className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent-strong focus:outline-none focus:ring-2 focus:ring-accent-strong/25 disabled:opacity-80"
               />
             )}
 
@@ -279,9 +296,21 @@ export function CambridgeQuestionList({
                   <strong>Penjelasan:</strong> {q.explanation}
                 </p>
                 {q.evidence && (
-                  <p className="italic text-muted-foreground">
-                    <strong>Bukti:</strong> {q.evidence}
-                  </p>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <p className="flex-1 italic text-muted-foreground">
+                      <strong>Bukti:</strong> {q.evidence}
+                    </p>
+                    {onJumpToEvidence && (
+                      <button
+                        type="button"
+                        onClick={() => onJumpToEvidence(q.evidence!)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-accent-strong/40 bg-accent/20 px-2.5 py-1 text-[11px] font-bold text-foreground hover:brightness-95"
+                      >
+                        <LocateFixed className="h-3 w-3 text-accent-strong" />
+                        Sorot di Bacaan
+                      </button>
+                    )}
+                  </div>
                 )}
                 {q.notGivenNote && (
                   <p className="text-muted-foreground">

@@ -1,6 +1,6 @@
-# SpeakPrep AI — Status Kemajuan & Rencana Pengembangan
+0# SpeakPrep AI — Status Kemajuan & Rencana Pengembangan
 
-> **Terakhir diperbarui:** 27 Desember 2026  
+> **Terakhir diperbarui:** 31 Desember 2026  
 > **Lokasi Proyek:** `ielts-ai-prep` (Next.js 16.5.0 • React 19 • TypeScript • Tailwind CSS v4 • GSAP • Gemini API • Supabase • Docker)  
 > **Tahap Saat Ini:** Publik Beta Live di Vercel (`https://speakprep-ai.vercel.app`) — Murni BYOK, Aman, Siap QA & Iterasi
 
@@ -64,6 +64,8 @@
 - [x] **Isolasi API Key BYOK per Akun:** `localStorage` API Key dipisahkan per `user_id` (`src/lib/storage.ts`, `src/components/AuthSyncProvider.tsx`, `src/components/ApiKeyModal.tsx`) dengan migrasi otomatis key lama dan pembersihan saat hapus akun (`src/app/settings/page.tsx`).
 - [x] **Banner Pengingat BYOK (`src/components/ByokRequiredBanner.tsx`):** Muncul otomatis pada `/practice`, `/writing`, `/talk`, dan `/mock` ketika user belum memasang Gemini API Key, dengan tombol 1-klik **"Pasang API Key Gratis"** langsung di halaman.
 - [x] **Kompatibilitas Penuh iOS Safari / iPhone & iPad:** Helper perekam lintas OS & normalisasi MIME (`src/lib/audioRecorder.ts`, `src/lib/supabase/audioSync.ts`) di seluruh 5 alur perekaman (`practice`, `talk`, `mock`, `ShadowingModal`, `CoachDebrief`), audio unlock & pemutar `<audio>` bersama untuk TTS (`src/lib/ttsClient.ts`), resume `AudioContext`, ikon Home Screen PNG `180×180` (`src/app/apple-icon.tsx`), `viewportFit: 'cover'` (`src/app/layout.tsx`), serta safe-area & anti-zoom input `16px` mobile (`src/app/globals.css`).
+- [x] **Ekspansi Bank Soal & Konten AI (Opsi 2):** Generator Reading AI (`POST /api/reading/generate`, `src/app/reading/page.tsx`), Generator Listening AI Multi-Speaker (`POST /api/listening/generate`, `src/app/listening/page.tsx`), dan Bank 6 Grafik Bawaan Writing Task 1 SVG→PNG (`src/data/writingCharts.ts`, `src/app/writing/page.tsx`: Line, Bar, Pie, Horizontal Bar, Table, Process).
+- [x] **Upgrade UX Reading Lab Ala CD-IELTS:** Panel bacaan *sticky split-screen* di desktop + switcher tab `Bacaan / Soal` di mobile, tombol lompat cepat paragraf (`A/B/C/...`), kontrol ukuran font (`A-/A+`), navigator nomor soal `1..N`, sorot bukti otomatis pasca-submit, kontras tinggi opsi terpilih pada `CambridgeQuestionList.tsx`, dan scrollbar adaptif Dark/Light (`color-scheme`).
 - [x] **Kotak Masukan & Lapor Bug:** Modal `src/components/FeedbackModal.tsx` (diakses dari tombol **"Beri Masukan / Bug"** di Sidebar Kiri), endpoint `POST /api/feedback`, dan skema RLS `public.user_feedback` (`supabase/feedback.sql` & `supabase/schema.sql`).
 - [x] **Kesiapan Deploy Produksi (Tahap 1B):** Endpoint publik `GET /api/health`, `next.config.ts` adaptif Vercel/Docker/Linux, `.gitignore` mengizinkan `.env.example`, repositori Git lokal terinisialisasi (`branch: main`), dan panduan rilis lengkap di `DEPLOY_GUIDE.md`.
 

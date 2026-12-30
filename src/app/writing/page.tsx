@@ -19,6 +19,11 @@ import {
 } from 'lucide-react';
 import { ByokRequiredBanner } from '@/components/ByokRequiredBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import {
+  svgMarkupToPngFile,
+  WRITING_TASK1_CHARTS,
+  type WritingChartPreset,
+} from '@/data/writingCharts';
 import { getLocalDateKey, getSavedApiKey, saveWritingSession } from '@/lib/storage';
 import { confirmLeaveIfActive, useSessionGuard } from '@/lib/useSessionGuard';
 import { WritingEvaluation, WritingPromptItem, WritingTaskType } from '@/types/ielts';
@@ -39,6 +44,8 @@ export default function WritingPage() {
   const [essay, setEssay] = useState('');
   const [chartFile, setChartFile] = useState<File | null>(null);
   const [chartPreviewUrl, setChartPreviewUrl] = useState<string | null>(null);
+  const [activeChartPresetId, setActiveChartPresetId] = useState<string | null>(null);
+  const [loadingPresetChart, setLoadingPresetChart] = useState(false);
 
   const [secondsLeft, setSecondsLeft] = useState(40 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -50,6 +57,7 @@ export default function WritingPage() {
       setLoadingPrompt(true);
       setError(null);
       setTimerRunning(false);
+      setActiveChartPresetId(null);
       setSecondsLeft(targetTask === 'task1' ? 20 * 60 : 40 * 60);
 
       try {
@@ -139,12 +147,45 @@ export default function WritingPage() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (chartPreviewUrl) URL.revokeObjectURL(chartPreviewUrl);
+    setActiveChartPresetId(null);
     setChartFile(file);
     setChartPreviewUrl(URL.createObjectURL(file));
   };
 
+  const handleSelectChartPreset = async (preset: WritingChartPreset) => {
+    setLoadingPresetChart(true);
+    setError(null);
+    setTimerRunning(false);
+    setSecondsLeft(20 * 60);
+    setPromptItem({
+      taskType: 'task1',
+      topic: preset.topic,
+      prompt: preset.prompt,
+      minWords: 150,
+      recommendedMinutes: 20,
+      tipsId: preset.tipsId,
+    });
+    setActiveChartPresetId(preset.id);
+
+    try {
+      const pngFile = await svgMarkupToPngFile(preset.svgMarkup, `${preset.id}.png`);
+      setChartFile(pngFile);
+      setChartPreviewUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return URL.createObjectURL(pngFile);
+      });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Gagal memuat gambar grafik bawaan.'
+      );
+    } finally {
+      setLoadingPresetChart(false);
+    }
+  };
+
   const handleClearChart = () => {
     if (chartPreviewUrl) URL.revokeObjectURL(chartPreviewUrl);
+    setActiveChartPresetId(null);
     setChartFile(null);
     setChartPreviewUrl(null);
   };
@@ -328,47 +369,88 @@ export default function WritingPage() {
             </div>
 
             {taskType === 'task1' && (
-              <div className="paper space-y-3 p-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-foreground">
-                    Upload Gambar Grafik / Tabel (Opsional)
-                  </span>
-                  {chartPreviewUrl && (
-                    <button
-                      type="button"
-                      onClick={handleClearChart}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-danger hover:underline"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                      Hapus
-                    </button>
+              <div className="paper space-y-4 p-5">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-foreground">
+                      Bank Grafik Bawaan Task 1 (6 Siap Pakai)
+                    </span>
+                    {loadingPresetChart && (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-accent-strong" />
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Pilih salah satu grafik resmi di bawah agar soal &amp; gambar PNG langsung terpasang otomatis — siap dinilai Gemini Multimodal tanpa repot cari gambar sendiri.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {WRITING_TASK1_CHARTS.map((preset) => {
+                      const active = activeChartPresetId === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => void handleSelectChartPreset(preset)}
+                          disabled={loadingPresetChart || evaluating}
+                          className={`rounded-xl border p-2.5 text-left transition disabled:opacity-60 ${
+                            active
+                              ? 'border-accent-strong bg-accent/25 text-foreground'
+                              : 'border-border bg-background text-foreground hover:border-foreground/40 hover:bg-muted/60'
+                          }`}
+                        >
+                          <span className="block text-[10px] font-extrabold uppercase text-skill-writing">
+                            {preset.chartType}
+                          </span>
+                          <span className="mt-0.5 block truncate text-[11px] font-semibold">
+                            {preset.title}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 border-t border-border pt-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-foreground">
+                      Preview / Upload Gambar Grafik Sendiri
+                    </span>
+                    {chartPreviewUrl && (
+                      <button
+                        type="button"
+                        onClick={handleClearChart}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-danger hover:underline"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        Hapus
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Atau upload gambar PNG/JPG soal Task 1 milik Anda sendiri.
+                  </p>
+
+                  {chartPreviewUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={chartPreviewUrl}
+                      alt="Preview grafik Task 1"
+                      className="max-h-64 w-full rounded-xl border border-border bg-white object-contain p-2"
+                    />
+                  ) : (
+                    <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-input bg-muted/40 p-6 text-center transition hover:border-foreground">
+                      <ImagePlus className="h-6 w-6 text-skill-writing" />
+                      <span className="text-xs font-semibold text-foreground">
+                        Pilih gambar PNG / JPG
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleChartUpload}
+                        className="hidden"
+                      />
+                    </label>
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground">
-                  Punya gambar soal Task 1? Upload di sini agar Gemini Multimodal ikut mengecek akurasi angka &amp; tren laporan Anda.
-                </p>
-
-                {chartPreviewUrl ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={chartPreviewUrl}
-                    alt="Preview grafik Task 1"
-                    className="max-h-64 w-full rounded-xl border border-border bg-background object-contain p-2"
-                  />
-                ) : (
-                  <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-input bg-muted/40 p-6 text-center transition hover:border-foreground">
-                    <ImagePlus className="h-6 w-6 text-skill-writing" />
-                    <span className="text-xs font-semibold text-foreground">
-                      Pilih gambar PNG / JPG
-                    </span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleChartUpload}
-                      className="hidden"
-                    />
-                  </label>
-                )}
               </div>
             )}
           </div>
