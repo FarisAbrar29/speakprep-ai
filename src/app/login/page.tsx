@@ -43,7 +43,9 @@ function LoginContent() {
   const safeNext = useMemo(() => getSafeNext(searchParams.get('next')), [searchParams]);
   const urlError = searchParams.get('error');
 
-  const [tab, setTab] = useState<'login' | 'register' | 'forgot'>('login');
+  const [tab, setTab] = useState<'login' | 'register' | 'forgot'>(() =>
+    searchParams.get('tab') === 'register' ? 'register' : 'login'
+  );
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -230,8 +232,8 @@ function LoginContent() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-foreground/75 bg-accent text-accent-foreground shadow-[2px_2px_0_0_var(--ink-shadow)]">
+          <Link href="/welcome" className="flex items-center gap-2.5 group">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-foreground/75 bg-accent text-accent-foreground shadow-[2px_2px_0_0_var(--ink-shadow)] transition-transform group-hover:-translate-y-0.5">
               <Mic className="h-5 w-5" />
             </div>
             <div>
@@ -242,8 +244,16 @@ function LoginContent() {
                 4-Skill IELTS Field Journal
               </p>
             </div>
+          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/welcome"
+              className="rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-muted"
+            >
+              Tentang Fitur
+            </Link>
+            <ThemeToggle />
           </div>
-          <ThemeToggle />
         </div>
       </header>
 

@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Inter, Source_Serif_4 } from 'next/font/google';
 import { AuthSyncProvider } from '@/components/AuthSyncProvider';
@@ -23,10 +24,29 @@ const sourceSerif = Source_Serif_4({
   style: ['normal', 'italic'],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://speakprep-ai.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'SpeakPrep AI — Field Journal Persiapan IELTS',
   description:
     'Jurnal persiapan IELTS berbasis Gemini AI: simulasi Speaking, AI Writing Evaluator, Reading & Listening Lab, 1v1 AI Talk, dan Personal Vocab Deck.',
+  openGraph: {
+    title: 'SpeakPrep AI — Field Journal Persiapan IELTS 4-Skill',
+    description:
+      'Latihan Speaking, Writing, Reading, Listening, 1v1 AI Talk, dan Full Mock Exam berbasis Gemini AI. Gratis BYOK, sinkron cloud, siap Android & iOS.',
+    url: '/',
+    siteName: 'SpeakPrep AI',
+    locale: 'id_ID',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SpeakPrep AI — Field Journal Persiapan IELTS 4-Skill',
+    description:
+      'Latihan Speaking, Writing, Reading, Listening, 1v1 AI Talk, dan Full Mock Exam berbasis Gemini AI. Gratis BYOK, sinkron cloud, siap Android & iOS.',
+  },
   appleWebApp: {
     capable: true,
     title: 'SpeakPrep AI',
@@ -64,6 +84,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <AuthSyncProvider>{children}</AuthSyncProvider>
+        <Analytics />
       </body>
     </html>
   );

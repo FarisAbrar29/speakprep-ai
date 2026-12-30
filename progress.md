@@ -1,4 +1,4 @@
-0# SpeakPrep AI — Status Kemajuan & Rencana Pengembangan
+# SpeakPrep AI — Status Kemajuan & Rencana Pengembangan
 
 > **Terakhir diperbarui:** 31 Desember 2026  
 > **Lokasi Proyek:** `ielts-ai-prep` (Next.js 16.5.0 • React 19 • TypeScript • Tailwind CSS v4 • GSAP • Gemini API • Supabase • Docker)  
@@ -67,12 +67,13 @@
 - [x] **Ekspansi Bank Soal & Konten AI (Opsi 2):** Generator Reading AI (`POST /api/reading/generate`, `src/app/reading/page.tsx`), Generator Listening AI Multi-Speaker (`POST /api/listening/generate`, `src/app/listening/page.tsx`), dan Bank 6 Grafik Bawaan Writing Task 1 SVG→PNG (`src/data/writingCharts.ts`, `src/app/writing/page.tsx`: Line, Bar, Pie, Horizontal Bar, Table, Process).
 - [x] **Upgrade UX Reading Lab Ala CD-IELTS:** Panel bacaan *sticky split-screen* di desktop + switcher tab `Bacaan / Soal` di mobile, tombol lompat cepat paragraf (`A/B/C/...`), kontrol ukuran font (`A-/A+`), navigator nomor soal `1..N`, sorot bukti otomatis pasca-submit, kontras tinggi opsi terpilih pada `CambridgeQuestionList.tsx`, dan scrollbar adaptif Dark/Light (`color-scheme`).
 - [x] **Kotak Masukan & Lapor Bug:** Modal `src/components/FeedbackModal.tsx` (diakses dari tombol **"Beri Masukan / Bug"** di Sidebar Kiri), endpoint `POST /api/feedback`, dan skema RLS `public.user_feedback` (`supabase/feedback.sql` & `supabase/schema.sql`).
+- [x] **Landing Page Publik, OpenGraph & Vercel Analytics:** Halaman depan marketing `/welcome` (`src/app/welcome/page.tsx`, `src/components/WelcomeLanding.tsx`) dengan demo rapor evaluasi AI interaktif (Speaking/Writing/Full Mock), grid 8 modul, panduan 3 langkah BYOK, FAQ, dan redirect otomatis `/` → `/welcome` bagi pengunjung yang belum login (`src/lib/supabase/proxy.ts`). Dilengkapi kartu pratinjau share media sosial `1200×630` (`src/app/opengraph-image.tsx`), metadata OpenGraph/Twitter, serta pelacakan `@vercel/analytics` (`src/app/layout.tsx`).
 - [x] **Kesiapan Deploy Produksi (Tahap 1B):** Endpoint publik `GET /api/health`, `next.config.ts` adaptif Vercel/Docker/Linux, `.gitignore` mengizinkan `.env.example`, repositori Git lokal terinisialisasi (`branch: main`), dan panduan rilis lengkap di `DEPLOY_GUIDE.md`.
 
 ### F. Status Verifikasi Teknis Terbaru
 - `npm run lint` — **Lulus (0 error, 0 warning)**.
 - `npx tsc --noEmit` — **Lulus (0 error TypeScript)**.
-- `npm run build` (Next.js 16.5.0 Turbopack) — **Lulus (`33/33` halaman statis + dynamic routes + `/api/feedback` + `/api/health` + `/reset-password` + `/settings` + `/mock` + `/api/shadowing` + `ƒ Proxy (Middleware)` + output `standalone`)**.
+- `npm run build` (Next.js 16.5.0 Turbopack) — **Lulus (`38/38` halaman statis + dynamic routes + `/welcome` + `/opengraph-image` + `/apple-icon` + `/api/reading/generate` + `/api/listening/generate` + `/api/feedback` + `/api/health` + `/reset-password` + `/settings` + `/mock` + `/api/shadowing` + `ƒ Proxy (Middleware)` + output `standalone`)**.
 - **Docker Localhost (`speakprep-ai`):** Terverifikasi berjalan di `http://localhost:3000` (`/` → `307` redirect ke `/login`, `/login` → `200 OK`, `/manifest.webmanifest` → `200 OK`).
 - **Produksi Live Vercel (`https://speakprep-ai.vercel.app`):** Terverifikasi aktif (`GET /` → `307 /login`, `GET /login` → `200 OK`, `GET /manifest.webmanifest` → `200 OK`, `GET /api/health` → `200 OK`, `POST /api/question` tanpa login → `401`, serta HTTP Security Headers lengkap aktif).
 
@@ -96,5 +97,5 @@
 
 ### Tahap 3 — Skala Publik & Operasional *(Saat Pengguna Ramai)*
 - [ ] **Opsi Non-BYOK (Freemium / Kredit AI Terkelola):** Kuota harian gratis dari server + paket top-up/langganan (misal integrasi Midtrans/Xendit) dilengkapi rate-limiting backend bagi user yang tidak ingin membuat Gemini API Key sendiri.
-- [ ] **Landing Page Publik (`/welcome`):** Halaman depan marketing singkat sebelum `/login` berisi ringkasan fitur, contoh rapor evaluasi AI, dan tombol CTA *"Mulai Latihan Gratis"*.
-- [ ] **Monitoring & Analytics:** Error tracking (Sentry) dan analitik penggunaan fitur untuk memantau kestabilan API dan konversi latihan pengguna.
+- [x] **Landing Page Publik (`/welcome`) & OpenGraph Preview:** Halaman depan marketing sebelum `/login` (`src/app/welcome/page.tsx`, `src/components/WelcomeLanding.tsx`), redirect pintar `/` → `/welcome`, dan kartu preview media sosial `src/app/opengraph-image.tsx`.
+- [ ] **Monitoring & Analytics:** `@vercel/analytics` sudah terpasang di `src/app/layout.tsx` (tinggal aktifkan tab Analytics di Vercel Dashboard); error tracking opsional (Sentry) menyusul saat trafik tinggi.

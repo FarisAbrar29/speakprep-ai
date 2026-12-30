@@ -5,11 +5,15 @@ import { getSupabaseEnv } from '@/lib/supabase/env';
 
 function isPublicPathname(pathname: string): boolean {
   return (
+    pathname === '/welcome' ||
     pathname === '/login' ||
     pathname === '/reset-password' ||
     pathname === '/api/health' ||
     pathname.startsWith('/auth/') ||
-    pathname === '/manifest.webmanifest'
+    pathname === '/manifest.webmanifest' ||
+    pathname.startsWith('/apple-icon') ||
+    pathname.startsWith('/opengraph-image') ||
+    pathname.startsWith('/twitter-image')
   );
 }
 
@@ -143,6 +147,13 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const isPublic = isPublicPathname(pathname);
 
   if (!claims && !isPublic) {
+    if (pathname === '/') {
+      const welcomeUrl = request.nextUrl.clone();
+      welcomeUrl.pathname = '/welcome';
+      welcomeUrl.search = '';
+      return redirectPreservingCookies(welcomeUrl, supabaseResponse);
+    }
+
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     loginUrl.search = '';
